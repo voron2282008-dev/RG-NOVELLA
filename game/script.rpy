@@ -495,7 +495,6 @@ label start:
         n "Время шло, и мы ждали остальных, чтобы обсудить произошедшее."
         jump continue_after_knife
 
-
     label continue_after_knife:
         pass
 
