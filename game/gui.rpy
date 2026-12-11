@@ -62,7 +62,7 @@ define gui.interface_text_color = '#ffffff'
 define gui.text_font = "ttf/bang_whack_pow.ttf"
 
 ## Шрифт для имён персонажей.
-define gui.name_text_font = "ttf/a_BighausTitulBrk_ExtraBold.ttf"
+define gui.name_text_font = "ttf/DEAD_SECRETARY_Cyr.ttf"
 
 ## Шрифт для текста вне игры.
 define gui.interface_text_font = "DejaVuSans.ttf"
