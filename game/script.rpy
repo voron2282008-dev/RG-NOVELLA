@@ -12,8 +12,8 @@ define n = Character(None, what_italic=True, what_color="#ffffff") #Расска
 define train_talker = Character("Громкоговоритель", what_italic=True, what_color="#ffffff")
 define config.end_splash_transition = Dissolve(1.0)
 
-transform left_no_legs_for_Dima:
-    xalign 0.15    
+transform left_no_legs:
+    xalign 0.08  
     yalign 1.0   
     yoffset 320  
 transform center_face:
@@ -22,7 +22,7 @@ transform center_face:
     zoom 2.2       
     yoffset -60    
 transform right_no_legs:
-    xalign 0.85    
+    xalign 0.92  
     yalign 1.0     
     yoffset 380   
 transform center_pos:
@@ -42,7 +42,6 @@ label splashscreen:
 
 # Здесь начанается игра
 label start:
-    play music "audio/Music.mp3"
     scene black
 
     n "Вот и почти прошел очередной год."
@@ -83,20 +82,18 @@ label start:
     n "Она уехала в темноту."
     n "В дали темной лесной гущи было видно два силуэта. Это были Дима и Саша."
 
-    show dimaneutral at left_no_legs_for_Dima
+    show dimaneutral at left_no_legs
     show sashaneutral at right_no_legs
     with Dissolve (1)
     dima "Здарова, Шкура!"
-
+    n "Дима протянул мне руку. Я её жму."
     n "Пидор блять, он так и не забыл про этот подъёб."
 
     kolya "Ахахаха, и тебе привет, Ушастик!"
-    sasha "Сори, бро, зря приехал, Цвях щас в армии."
-
-    n "Одной проблемой меньше, щас будет спокойнее."
-
-    kolya "Внатуре братан, щас пешком в Екб пойду."
-    sasha "Заебали, пошлите уже куда-нибудь, холодно пиздец."
+    n "Дима ухмельнулся."
+    sasha "Здарова."
+    kolya "Привет."
+    kolya "А где остальные?"
     dima "У меня щас на даче Таня с Тёмой и Даней."
     kolya "Какой именно Тёма?"
     dima "Кобель."
@@ -113,7 +110,7 @@ label start:
     pause 1.5
     
     
-    show dimaneutral at left_no_legs_for_Dima
+    show dimaneutral at left_no_legs
     show sashaneutral at right_no_legs
     with dissolve
 
@@ -139,7 +136,7 @@ label start:
     scene dachaoutside with dissolve
     pause 1.0
 
-    show dimaneutral at left_no_legs_for_Dima
+    show dimaneutral at left_no_legs
     show sashaneutral at right_no_legs
     with dissolve
 
@@ -177,7 +174,7 @@ label start:
 
     n "А за ней Данек."
 
-    show danilneutral at center_pos
+    show danyaneutral at center_pos
     with dissolve
 
     danya "Оу щит, мабой, кого я вижу?"
@@ -207,4 +204,35 @@ label start:
     show screen notifi("Прошло 2 часа") 
     pause 1.0
     scene dacha with dissolve
+    show danyaneutral at center_pos
+    with dissolve
+    n "Дане позвонили."
+    danya "Ало?"
+    danya "Да, бабушка, щас пойду уже."
+    danya "Ага, пока."
+    n "Он убрал телефон."
+    danya "Все, давайте барни, мне пора отчаливать домой."
+    show tanyaneutral at left_no_legs
+    with dissolve
+
+    tanya "Мы пожалуй тоже пойдем домой."
+
+    show kobelevneutral at right_no_legs
+    with dissolve
+
+    kobelev "Идём?"
+
+    kolya "Идём."
+
+    n "Мы все выходим на улицу."
+    scene dachaoutside with dissolve
+    show danyaneutral at center_pos
+    with dissolve
+    danya "Давайте, щеглы, завтра утром ещё потусим."
+    n "Все по очереди прощаются с Даньком, пока не наступает моя очередь."
+    kolya "Давай бротелло, завтра нанюхачимся."
+    danya "Ха-ха-ха, делаем грязюку, бро."
+    n "Я жму ему руку, и иду к остальным, пока Даня один уходит во тьму."
+    hide danyaneutral with dissolve
+    pause 5
     return
