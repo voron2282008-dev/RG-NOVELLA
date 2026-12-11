@@ -27,8 +27,7 @@ transform right_no_legs:
 transform center_pos:
     xalign 0.5     
     yalign 1.0     
-    yoffset 380
-    zoom 1.3    
+    yoffset 380  
 
 label splashscreen:
     scene black
