@@ -165,7 +165,7 @@ label start:
     sasha "Да ты нахуй не сдался никому."
     n "Все посмеялись."
     kolya "Да соси, бля."
-    
-    
+    show screen notifi("Прошло 2 часа") 
+    pause 1.0
 
     return
