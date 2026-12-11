@@ -10,6 +10,7 @@ define vanya = Character("Ваня", color="#FAFAD2")
 define varaksin = Character("Вараксин", color="#BDB76B")
 define n = Character(None, what_italic=True, what_color="#ffffff") #Рассказчик (мои мысли)
 define train_talker = Character("Громкоговоритель", what_italic=True, what_color="#ffffff")
+define config.end_splash_transition = Dissolve(1.0)
 
 transform left_no_legs_for_Dima:
     xalign 0.15    
@@ -28,13 +29,14 @@ transform center_pos:
     xalign 0.5     
     yalign 1.0     
     yoffset 380  
+define config.enter_transition = Dissolve(1.0)
 
 label splashscreen:
     scene black
-    pause(0.5)
-    scene logo with fade
-    pause(3)
-    scene black with fade
+    pause 0.5
+    scene logo with Dissolve(1.0)
+    pause 3.0
+    scene black with Dissolve(1.0)
     return
 
 label start:

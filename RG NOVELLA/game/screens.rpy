@@ -1593,7 +1593,9 @@ style vscrollbar:
     xsize gui.scrollbar_size
     base_bar Frame("gui/phone/scrollbar/vertical_[prefix_]bar.png", gui.vscrollbar_borders, tile=gui.scrollbar_tile)
     thumb Frame("gui/phone/scrollbar/vertical_[prefix_]thumb.png", gui.vscrollbar_borders, tile=gui.scrollbar_tile)
-
+transform fade_in_menu:
+    alpha 1.0
+    linear 1.0 alpha 0.0
 style slider:
     variant "small"
     ysize gui.slider_size
