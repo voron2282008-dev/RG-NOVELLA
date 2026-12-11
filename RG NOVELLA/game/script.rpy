@@ -117,9 +117,9 @@ label start:
     show dimaneutral at left_no_legs_for_Dima
     show sashaneutral at right_no_legs
     with dissolve
-    n "Дача Димы, сама дьявольская преисподня."
+    n "Дача Димы, столько воспоминаний об этом месте."
     n "Что тут только не происходило, и Пригожин тут умер, и Янку драли."
-    n "Столько воспоминаний, просто ужас."
+    n "Просто ужас."
     dima "Пойдем."
     scene dacha with dissolve
     pause 1.0
