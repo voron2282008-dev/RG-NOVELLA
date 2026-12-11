@@ -94,6 +94,15 @@ style frame:
 ## стилей.
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#say
+screen notifi(notifi):
+    frame:
+        xalign 1
+        ypos 40
+        text "[notifi]"
+
+
+    if not renpy.variant("small"):
+        add SideImage() xalign 0.0 yalign 1.0
 
 screen say(who, what):
 
@@ -247,12 +256,7 @@ screen quick_menu():
             style "quick_menu"
 
             textbutton _("Назад") action Rollback()
-            textbutton _("История") action ShowMenu('history')
-            textbutton _("Пропуск") action Skip() alternate Skip(fast=True, confirm=True)
-            textbutton _("Авто") action Preference("auto-forward", "toggle")
             textbutton _("Сохранить") action ShowMenu('save')
-            textbutton _("Б.Сохр") action QuickSave()
-            textbutton _("Б.Загр") action QuickLoad()
             textbutton _("Опции") action ShowMenu('preferences')
 
 
@@ -287,11 +291,12 @@ style quick_button_text:
 ## другим меню и к началу игры.
 
 screen navigation():
-    if main_menu:
+    if renpy.get_screen("main_menu"):
         frame:
-            background Transform("gui/nvl.png", zoom=0.3)  # Путь к вашей картинке
-            align (0.5, 0.95)               
-            xysize (600, 350) 
+            background Transform("gui/nvl.png", zoom=0.3)
+            align (0.5, 0.95)
+            xysize (600, 350)
+
             vbox:
                 style_prefix "main_nav"
                 align (0.5, 0.5)
@@ -302,7 +307,7 @@ screen navigation():
                 textbutton _("Настройки") action ShowMenu("preferences")
                 textbutton _("Выход") action Quit(confirm=not main_menu)
 
-    else:
+    elif not main_menu:
         vbox:
             style_prefix "navigation"
             xpos gui.navigation_xpos
@@ -318,10 +323,6 @@ screen navigation():
                 textbutton _("Завершить повтор") action EndReplay(confirm=True)
             else:
                 textbutton _("Главное меню") action MainMenu()
-
-            if renpy.variant("pc"):
-                textbutton _("Выход") action Quit(confirm=not main_menu)
-
 
 style navigation_button is gui_button
 style navigation_button_text is gui_button_text
@@ -1514,7 +1515,6 @@ screen quick_menu():
             style_prefix "quick"
 
             textbutton _("Назад") action Rollback()
-            textbutton _("Пропуск") action Skip() alternate Skip(fast=True, confirm=True)
             textbutton _("Авто") action Preference("auto-forward", "toggle")
             textbutton _("Меню") action ShowMenu()
 
