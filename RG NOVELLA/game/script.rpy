@@ -165,7 +165,11 @@ label start:
     sasha "Да ты нахуй не сдался никому."
     n "Все посмеялись."
     kolya "Да соси, бля."
+    scene black with dissolve
+
     show screen notifi("Прошло 2 часа") 
     pause 1.0
+    scene dacha with dissolve
+    n "хуй"
 
     return
