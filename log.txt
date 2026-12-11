@@ -1,0 +1,45 @@
+2026-12-11 11:47:38 UTC
+Windows-10-10.0.19045-SP0
+Ren'Py 8.6.2.26112614
+
+Early init took 93 ms
+Loading error handling took 36 ms
+Loading script took 4975 ms
+Loading save slot metadata took 38 ms
+Loading persistent took 1 ms
+Set script version to: None (alternate path)
+ - Init at launcher/game/download.rpyc:22 took 577 ms.
+Running init code took 1074 ms
+Loading analysis data took 14 ms
+Analyze and compile ATL took 2 ms
+Reloading save slot metadata took 4 ms
+Dump and make backups took 0 ms
+Cleaning cache took 0 ms
+Making clean stores took 1 ms
+Initial gc took 51 ms
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 497 ms
+Init translation took 1 ms
+Cleaning stores took 0 ms
+Load screen analysis took 19 ms
+Analyze screens took 2 ms
+Save screen analysis took 0 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 1 ms
+Interface start took 582 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 1600, 900)
+swap interval: 1 frames
+Requesting OpenGL 3.3.
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce GTX 1050 Ti/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 581.29'
+Shading language version: '4.60 NVIDIA'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 1600, 'current_h': 900, 'refresh_rate': 59.97999954223633, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Emitting shaders as GLSL 330.
+Screen sizes: virtual=(800, 600) physical=(800, 600) drawable=(800, 600)
+Maximum texture size: 4096x4096
