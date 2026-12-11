@@ -113,7 +113,7 @@ label start:
     show dimaneutral at left_no_legs_for_Dima
     show sashaneutral at right_no_legs
     with dissolve
-    n "Родная дача Димы, сука"
+    n "Родная дача Димы, суквыа"
 
     
 
