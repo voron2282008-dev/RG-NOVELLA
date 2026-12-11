@@ -1,9 +1,0 @@
-renpy.alpha renpy.geometry renpy.texture
-renpy.alpha renpy.texture
-renpy.ftl
-renpy.geometry renpy.matrixcolor renpy.texture
-renpy.geometry renpy.solid
-renpy.geometry renpy.texture
-renpy.matrixcolor renpy.texture
-renpy.solid
-renpy.texture
