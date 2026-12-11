@@ -94,15 +94,26 @@ style frame:
 ## стилей.
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#say
+
+transform notifi_anim:
+    alpha 0.0          # Начальная прозрачность (полностью невидимо)
+    xoffset 50         # Небольшой сдвиг вправо для плавного выезда (можно убрать)
+    on show:
+        easein 0.4 alpha 1.0 xoffset 0
+    on hide:
+        easeout 0.4 alpha 0.0 xoffset 50
+
 screen notifi(notifi):
-    frame:
-        xalign 1
+    zorder 100         # Чтобы уведомление всегда было поверх диалогов и персонажей
+
+    frame at notifi_anim:
+        xalign 1.0     # Строго по правому краю (обязательно с точкой .0)
         ypos 40
+        padding (25, 15)
         text "[notifi]"
 
-
-    if not renpy.variant("small"):
-        add SideImage() xalign 0.0 yalign 1.0
+    # Автоматически скрывает экран через 3 секунды (запустит анимацию on hide)
+    timer 3.0 action Hide("notifi")
 
 screen say(who, what):
 
