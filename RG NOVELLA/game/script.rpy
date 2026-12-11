@@ -40,6 +40,7 @@ label splashscreen:
     return
 
 label start:
+    play music "audio/Music.mp3"
     scene black
     n "Вот и почти прошел очередной год."
     n "Ну а в РГ все как обычно, Янка находится в самом низу пищевой цепи, Вараксин так и не вернул долги."
