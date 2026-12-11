@@ -248,6 +248,6 @@ label start:
     show tanyaneutral at left_no_legs
     show kobelevneutral at right_no_legs
     with dissolve
-    sasha "Ну чё, идем?"
-    tanya "Пошли."
+    sasha "Ну что, идем?"
+    tanya "Пойдем."
     return
