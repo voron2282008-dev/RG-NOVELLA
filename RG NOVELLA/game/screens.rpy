@@ -287,49 +287,40 @@ style quick_button_text:
 ## другим меню и к началу игры.
 
 screen navigation():
+    if main_menu:
+        frame:
+            background Transform("gui/nvl.png", zoom=0.3)  # Путь к вашей картинке
+            align (0.5, 0.95)               
+            xysize (600, 350) 
+            vbox:
+                style_prefix "main_nav"
+                align (0.5, 0.5)
+                spacing gui.navigation_spacing
 
-    vbox:
-        style_prefix "navigation"
+                textbutton _("Начать") action Start()
+                textbutton _("Загрузить") action ShowMenu("load")
+                textbutton _("Настройки") action ShowMenu("preferences")
+                textbutton _("Выход") action Quit(confirm=not main_menu)
 
-        xpos gui.navigation_xpos
-        yalign 0.5
-
-        spacing gui.navigation_spacing
-
-        if main_menu:
-
-            textbutton _("Начать") action Start()
-
-        else:
+    else:
+        vbox:
+            style_prefix "navigation"
+            xpos gui.navigation_xpos
+            yalign 0.5
+            spacing gui.navigation_spacing
 
             textbutton _("История") action ShowMenu("history")
-
             textbutton _("Сохранить") action ShowMenu("save")
+            textbutton _("Загрузить") action ShowMenu("load")
+            textbutton _("Настройки") action ShowMenu("preferences")
 
-        textbutton _("Загрузить") action ShowMenu("load")
+            if _in_replay:
+                textbutton _("Завершить повтор") action EndReplay(confirm=True)
+            else:
+                textbutton _("Главное меню") action MainMenu()
 
-        textbutton _("Настройки") action ShowMenu("preferences")
-
-        if _in_replay:
-
-            textbutton _("Завершить повтор") action EndReplay(confirm=True)
-
-        elif not main_menu:
-
-            textbutton _("Главное меню") action MainMenu()
-
-        textbutton _("Об игре") action ShowMenu("about")
-
-        if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
-
-            ## Для мобильных устройств экран помощи не нужен.
-            textbutton _("Помощь") action ShowMenu("help")
-
-        if renpy.variant("pc"):
-
-            ## Кнопка выхода блокирована в iOS и не нужна на Android и в веб-
-            ## версии.
-            textbutton _("Выход") action Quit(confirm=not main_menu)
+            if renpy.variant("pc"):
+                textbutton _("Выход") action Quit(confirm=not main_menu)
 
 
 style navigation_button is gui_button
@@ -357,8 +348,7 @@ screen main_menu():
     add gui.main_menu_background
 
     ## Эта пустая рамка затеняет главное меню.
-    frame:
-        style "main_menu_frame"
+
 
     ## Оператор use вставляет другой экран внутри данного. Реальное содержимое
     ## главного меню находится на экране навигации.
@@ -369,11 +359,6 @@ screen main_menu():
         vbox:
             style "main_menu_vbox"
 
-            text "[config.name!t]":
-                style "main_menu_title"
-
-            text "[config.version]":
-                style "main_menu_version"
 
 
 style main_menu_frame is empty
@@ -431,6 +416,7 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
             ## Резервирует пространство для навигации.
             frame:
                 style "game_menu_navigation_frame"
+
 
             frame:
                 style "game_menu_content_frame"

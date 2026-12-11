@@ -29,14 +29,14 @@ define config.check_conflicting_properties = True
 define gui.accent_color = '#cc0000'
 
 ## Цвет, используемый в текстовой кнопке, когда она не выбрана и не наведена.
-define gui.idle_color = '#888888'
+define gui.idle_color = '#ffffff'
 
 ## Цвет, используемый в мелком тексте, который должен быть ярче/темнее, чтобы
 ## оставаться заметным.
 define gui.idle_small_color = '#aaaaaa'
 
 ## Цвет, используемый в кнопках и панелях, когда они наведены.
-define gui.hover_color = '#e06666'
+define gui.hover_color = '#d4d4d4'
 
 ## Цвет, используемый в текстовой кнопке, когда она выбрана, но не наведена.
 ## Кнопка может быть выбрана, если таково значение в текущем экране или в
@@ -59,7 +59,7 @@ define gui.interface_text_color = '#ffffff'
 ## Шрифты и их размеры #########################################################
 
 ## Шрифт для внутриигрового текста.
-define gui.text_font = "DejaVuSans.ttf"
+define gui.text_font = "ttf/bang_whack_pow.ttf"
 
 ## Шрифт для имён персонажей.
 define gui.name_text_font = "DejaVuSans.ttf"

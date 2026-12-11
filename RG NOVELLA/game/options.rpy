@@ -24,7 +24,7 @@ define gui.show_name = True
 
 ## Версия игры.
 
-define config.version = "1.0"
+define config.version = "1.67"
 
 
 ## Текст в экране "Об игре". Поместите текст между тройными кавычками. Для
@@ -48,7 +48,7 @@ define build.name = "JarMafia"
 
 define config.has_sound = True
 define config.has_music = True
-define config.has_voice = True
+define config.has_voice = False
 
 
 ## Чтобы разрешить игроку тестировать громкость каналов звука или голоса,
@@ -89,7 +89,7 @@ define config.after_load_transition = None
 
 ## Используется при входе в главное меню после того, как игра закончится.
 
-define config.end_game_transition = None
+define config.end_game_transition = dissolve
 
 
 ## Переменная, устанавливающая переход, когда старта игры не существует. Вместо
