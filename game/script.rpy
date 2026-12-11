@@ -104,7 +104,7 @@ label start:
     kolya "Газ."
 
     n "Блять, ненавижу это слово, само вырывается изо рта. Надо избавляться."
-    n "Мы чуть постояли поперебрасывались словами и в итоге отправились в сторону дачи Димы."
+    n "Мы чуть постояли, поперебрасывались словами, и в итоге отправились в сторону дачи Димы."
 
     scene les_malo_elok with dissolve 
     pause 1.5
@@ -229,16 +229,25 @@ label start:
     n "В итоге все начали собираться, и мы вышли на улицу."
 
     scene dachaoutside with dissolve
-    show danyaneutral at center_pos
-
+    show danyaneutral at left_no_legs
+    with dissolve
+    show dimaneutral at right_no_legs
     with dissolve
 
     danya "Давайте, щеглы, завтра утром ещё потусим."
     n "Все по очереди прощаются с Даньком, пока не наступает моя очередь."
     kolya "Давай бротелло, завтра нанюхачимся."
     danya "Ха-ха-ха, делаем грязюку, бро."
-    n "Я жму ему руку, и иду к остальным, пока Даня один уходит во тьму."
-
+    n "Дима пошёл с Даней, он решил пойти к бабушке."
+    kolya "До завтра, Димахер."
+    dima "Йееее, давай."
     hide danyaneutral with dissolve
-    pause 5
+    hide dimaneutral with dissolve
+    n "Я жму им руки, и иду к остальным, пока Даня и Дима уходят во тьму."
+    show sashaneutral at center_pos
+    show tanyaneutral at left_no_legs
+    show kobelevneutral at right_no_legs
+    with dissolve
+    sasha "Ну чё, идем?"
+    tanya "Пошли."
     return
