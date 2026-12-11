@@ -27,7 +27,8 @@ transform right_no_legs:
 transform center_pos:
     xalign 0.5     
     yalign 1.0     
-    yoffset 380    
+    yoffset 380
+    zoom 1.3    
 
 label splashscreen:
     scene black
@@ -128,20 +129,29 @@ label start:
     n "В уши сразу ударила музыка."
     n "Данёк слушает свою новую демку."
     n "Все, кто сидел на даче идут со мной здороваться."
+
     show kobelevneutral at center_pos
     with dissolve
+
     kobelev "Привет."
     n "Он подошел, пожал мне руку, приобнял."
     hide kobelevneutral with dissolve
+
     n "За ним уже стояла Таня."
+
     show tanyaneutral at center_pos
     with dissolve
+
     tanya "Привет, Коля!"
     n "Она приобнимает меня, улыбается." #добавить ей улыбку
-    hide tanyaheutral with dissolve
+    
+    hide tanyaneutral with dissolve
+
     n "А за ней уже и Данек стоит."
-    show danyaneutral at center_pos
+
+    show danilneutral at center_pos
     with dissolve
+
     danya "Оу щит, мабой, кого я вижу?"
     n "Бля, просто легенда."
     kolya "Здарова, биг бой."
