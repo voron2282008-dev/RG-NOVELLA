@@ -206,12 +206,14 @@ label start:
     scene dacha with dissolve
     show danyaneutral at center_pos
     with dissolve
+
     n "Дане позвонили."
     danya "Ало?"
     danya "Да, бабушка, щас пойду уже."
     danya "Ага, пока."
-    n "Он убрал телефон."
+    n "Прозвучали гудки, и Даня положил трубку."
     danya "Все, давайте барни, мне пора отчаливать домой."
+
     show tanyaneutral at left_no_legs
     with dissolve
 
@@ -224,15 +226,19 @@ label start:
 
     kolya "Идём."
 
-    n "Мы все выходим на улицу."
+    n "В итоге все начали собираться, и мы вышли на улицу."
+
     scene dachaoutside with dissolve
     show danyaneutral at center_pos
+
     with dissolve
+
     danya "Давайте, щеглы, завтра утром ещё потусим."
     n "Все по очереди прощаются с Даньком, пока не наступает моя очередь."
     kolya "Давай бротелло, завтра нанюхачимся."
     danya "Ха-ха-ха, делаем грязюку, бро."
     n "Я жму ему руку, и иду к остальным, пока Даня один уходит во тьму."
+
     hide danyaneutral with dissolve
     pause 5
     return
