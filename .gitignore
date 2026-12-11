@@ -24,7 +24,7 @@
 /dialogue.tab
 /dialogue.txt
 /strings.json
-
+.vscode/
 
 # Keystore files used for signing Android apps.
 /*.keystore
