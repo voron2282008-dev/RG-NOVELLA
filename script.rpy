@@ -1,0 +1,120 @@
+# Сценарий игры распологается в этом файле.
+define kolya = Character("Коля", color="#00CED1")
+define tanya = Character("Таня", color="#FF00FF")
+define dima = Character("Дима", color="#FFA500")
+define sasha = Character("Саша",color="#00FF00")
+define ilya = Character("Илья", color="#FF0000")
+define danya = Character("Даня", color="#20B2AA")
+define kobelev = Character("Артём", color="#FF1493")
+define vanya = Character("Ваня", color="#FAFAD2")
+define varaksin = Character("Вараксин", color="#BDB76B")
+define n = Character(None, what_italic=True, what_color="#ffffff") #Рассказчик (мои мысли)
+define train_talker = Character("Громкоговоритель", what_italic=True, what_color="#ffffff")
+
+transform left_no_legs_for_Dima:
+    xalign 0.15    
+    yalign 1.0   
+    yoffset 320  
+transform center_face:
+    xalign 0.5     
+    yalign 0.0    
+    zoom 2.2       
+    yoffset -60    
+transform right_no_legs:
+    xalign 0.85    
+    yalign 1.0     
+    yoffset 380   
+
+label splashscreen:
+    scene black
+    pause(0.5)
+    scene logo with fade
+    pause(3)
+    scene black with fade
+    return
+
+label start:
+    scene black
+    n "Снова прошел очередной год."
+    n "Ну в РГ все как обычно, Янка находится в самом низу пищевой цепи, Вараксин так и не вернул долги."
+    n "А, еще Ванек всех пранканул с рехабом, хах, мелкий говнюк, я ведь поверил."
+    n "Ну да ладно, если смотреть на весь лор РГ, ни на одном Новом Году не было конфликтов, разве что все набухивались в хлам."
+    n "Жаль, что последний год я не смог приехать из-за обстоятельств. Сейчас я не потеряю возможность сюда прихать."
+    n "Звонил Саша, говорит что он и Дима встретят меня, как только электричка приедет в Яр."
+    train_talker "Просёлок. Следующая остановка: Яр."
+    scene headphones with Dissolve(1)
+
+
+    n "Время идет, а вид из окна не изменился."
+    n "Зато наушники теряю каждый месяц."
+    scene train with Dissolve(1.5)
+
+
+    n "Прощай цивилизация - привет деревенщина."
+    n "Четыре часа поездки прошли незаметно, как будто ехал всего пару остановок."
+    scene traindoor with Dissolve(1)
+
+
+    n "Моя электричка останавливается со страшным свистом тормозов, и сильным потряхиванием всего состава."
+    n "Вроде новая электричка, а тормоза все те же."
+    train_talker "Яр. Следующая остановка: Луговая."
+    scene station with Dissolve (2)
+
+
+    n "Никто кроме меня видимо в Яру и не вышел, что на самом деле неудивительно."
+    n "Эхом из электрички было слышно:"
+    train_talker "Осторожно, двери закрываются."
+    n "Она уехала."
+    n "В дали темной лесной гущи было видно два силуэта. Это были Дима и Саша."
+
+
+    show dimaneutral at left_no_legs_for_Dima
+    show sashaneutral at right_no_legs
+    with Dissolve (1)
+    dima "Здарова, Шкура!"
+    n "Пидор блять, он так и не забыл про этот подъёб."
+    kolya "Ахахаха, и тебе привет, Ушастик!"
+    sasha "Сори, бро, зря приехал, Цвях щас в армии."
+    n "Одной проблемой меньше, щас будет спокойнее."
+    kolya "Внатуре братан, щас пешком в Екб пойду."
+    sasha "Заебали, пошлите уже куда-нибудь, холодно пиздец."
+    dima "У меня щас на даче Таня с Тёмой и Даней."
+    kolya "Какой именно Тёма?"
+    dima "Кобель."
+    kolya "Вы помирились что-ли?"
+    dima "Ну, не то, чтобы. Так, нейтрально относимся друг к другу."
+    dima "Хе-Хе-Хе"
+    sasha "Заебали, пошлите уже."
+    kolya "Газ."
+    n "Блять, ненавижу это слово, само вырывается изо рта. Надо избавляться."
+    n "Мы отправились в сторону дачи Димы."
+    scene les_malo_elok with dissolve 
+    pause 1.5
+    
+    
+    show dimaneutral at left_no_legs_for_Dima
+    show sashaneutral at right_no_legs
+    with dissolve
+    n "Мы прошли только половину пути, а мои ботинки уже поуши в снегу."
+    n "Но это мне не мешает насладиться зимним Яром."
+    n "Заснеженные ёлки, глубокие сугробы, идеальный вайб."
+    dima "Ну что, Коля, рассказывай, что у тебя нового?"
+    n "Было бы у меня что-то новое, ага."
+    kolya "Да ничего на самом деле, чисто сессию закрыл, да свалил сюда, с вами Новый Год отметить."
+    dima "М-м-м, понятненько."
+    kolya "А шакалы сейчас как поживают?"
+    n "Не дай бог с ними пересечься, и это будут худшие каникулы в моей жизни, после лета дветысячи двадцать пятого, конечно."
+    sasha "Чирок с армии вернулся, Попик все ещё на СВО, а Цвях где то тут обитает, ещё хуже стал, чем был."
+    kolya "Ужас."
+    n "Ну вот мы и пришли."
+    scene dachaoutside with dissolve
+    pause 1.0
+
+    show dimaneutral at left_no_legs_for_Dima
+    show sashaneutral at right_no_legs
+    with dissolve
+    n "Родная дача Димы, "
+
+    
+
+    return
