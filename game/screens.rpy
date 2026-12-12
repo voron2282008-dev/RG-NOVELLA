@@ -371,7 +371,7 @@ style navigation_button:
     properties gui.button_properties("navigation_button")
     background Solid("#ffffff10")
     hover_background Solid("#cc0000")
-    selected_background Solid("#cc0000")
+    selected_background Solid("#ffffff10")
     xsize 360
     yminimum 66
     padding (28, 14)
@@ -530,12 +530,14 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
 
     use navigation
 
-    textbutton _("Вернуться"):
+    textbutton _("Назад"):
         style "return_button"
 
         action Return()
 
-    label title
+    text title style "game_menu_label_text":
+        xpos 75
+        ypos 40
 
     if main_menu:
         key "game_menu" action ShowMenu("main_menu")
@@ -557,17 +559,20 @@ style return_button_text is navigation_button_text
 style game_menu_outer_frame:
     bottom_padding 52
     top_padding 170
+    xfill True
+    yfill True
     background Solid("#090909e8")
 
 style game_menu_navigation_frame:
     xsize 420
     yfill True
+    background Solid("#00000000")
 
 style game_menu_content_frame:
     left_margin 54
     right_margin 54
     top_margin 12
-    xfill True
+    xsize 1380
     xmaximum 1380
     background Solid("#121212c8")
     padding (28, 24)
@@ -659,7 +664,7 @@ screen load():
 
 screen file_slots(title):
 
-    default page_name_value = FilePageNameInputValue(pattern=_("{} страница"), auto=_("Автосохранения"), quick=_("Быстрые сохранения"))
+    default page_name_value = FilePageNameInputValue(pattern=_("Страница {}"), auto=_("Автосохранения"), quick=_("Быстрые сохранения"))
 
     use game_menu(title):
 
@@ -683,72 +688,84 @@ screen file_slots(title):
                     value page_name_value
 
             ## Таблица слотов.
-            grid gui.file_slot_cols gui.file_slot_rows:
-                style_prefix "slot"
+            frame:
+                style "slot_grid_frame"
 
-                xalign 0.5
-                yalign 0.24
+                grid gui.file_slot_cols gui.file_slot_rows:
+                    style_prefix "slot"
 
-                spacing 34
+                    xalign 0.5
+                    yalign 0.5
+                    xsize 1200
 
-                for i in range(gui.file_slot_cols * gui.file_slot_rows):
+                    xspacing 24
+                    yspacing 24
 
-                    $ slot = i + 1
+                    for i in range(gui.file_slot_cols * gui.file_slot_rows):
 
-                    button:
-                        action FileAction(slot)
+                        $ slot = i + 1
 
-                        has vbox
+                        button:
+                            action FileAction(slot)
 
-                        add FileScreenshot(slot) xalign 0.5
+                            if FileLoadable(slot):
+                                vbox:
+                                    add FileScreenshot(slot) xalign 0.5
 
-                        text FileTime(slot, format=_("{#file_time}%A, %d %B %Y, %H:%M"), empty=_("Пустой слот")):
-                            style "slot_time_text"
+                                    text FileTime(slot, format=_("{#file_time}%A, %d %B %Y, %H:%M")):
+                                        style "slot_time_text"
 
-                        text FileSaveName(slot):
-                            style "slot_name_text"
+                                    text FileSaveName(slot):
+                                        style "slot_name_text"
+                            else:
+                                fixed:
+                                    xfill True
+                                    yfill True
 
-                        key "save_delete" action FileDelete(slot)
+                                    text _("Пустой слот"):
+                                        style "slot_empty_text"
+                                        align (0.5, 0.5)
+
+                            key "save_delete" action FileDelete(slot)
 
             ## Кнопки для доступа к другим страницам.
-            vbox:
-                style_prefix "page"
+            frame:
+                style "page_panel"
 
-                xalign 0.5
-                yalign 1.0
+                vbox:
+                    style_prefix "page"
 
-                hbox:
                     xalign 0.5
 
-                    spacing gui.page_spacing
-
-                    textbutton _("<") action FilePagePrevious()
-                    key "save_page_prev" action FilePagePrevious()
-
-                    if config.has_autosave:
-                        textbutton _("{#auto_page}А") action FilePage("auto")
-
-                    if config.has_quicksave:
-                        textbutton _("{#quick_page}Б") action FilePage("quick")
-
-                    ## range(1, 10) задаёт диапазон значений от 1 до 9.
-                    for page in range(1, 10):
-                        textbutton "[page]" action FilePage(page)
-
-                    textbutton _(">") action FilePageNext()
-                    key "save_page_next" action FilePageNext()
-
-                if config.has_sync and CurrentScreenName() == "save":
-                    textbutton _("Загрузить в Sync"):
-                        action UploadSync()
+                    hbox:
                         xalign 0.5
 
+                        spacing 8
+
+                        textbutton _("<") style "page_arrow_button" action FilePagePrevious()
+                        key "save_page_prev" action FilePagePrevious()
+
+                        if config.has_autosave:
+                            textbutton _("{#auto_page}А") action FilePage("auto")
+
+                        if config.has_quicksave:
+                            textbutton _("{#quick_page}Б") action FilePage("quick")
+
+                        ## range(1, 10) задаёт диапазон значений от 1 до 9.
+                        for page in range(1, 10):
+                            textbutton "[page]" action FilePage(page)
+
+                        textbutton _(">") style "page_arrow_button" action FilePageNext()
+                        key "save_page_next" action FilePageNext()
 
 style page_label is gui_label
 style page_label_text is gui_label_text
 style page_button is gui_button
 style page_button_text is gui_button_text
 style page_vbox is vbox
+style page_arrow_button is page_button
+style slot_grid_frame is empty
+style page_panel is empty
 
 style slot_button is gui_button
 style slot_button_text is gui_button_text
@@ -756,7 +773,7 @@ style slot_time_text is slot_button_text
 style slot_name_text is slot_button_text
 
 style file_slots_fixed:
-    xfill True
+    xsize 1320
     yfill True
     bottom_margin 150
 
@@ -766,20 +783,42 @@ style page_label:
     xalign 0.5
 
 style page_vbox:
-    bottom_margin 52
+    bottom_margin 0
+
+style slot_grid_frame:
+    xalign 0.5
+    yalign 0.0
+    ypos 70
+    xsize 1280
+    ysize 510
+    background Solid("#0b0b0b80")
+    padding (30, 24)
+
+style page_panel:
+    xalign 0.5
+    yalign 1.0
+    bottom_margin 0
+    background Solid("#0b0b0bf2")
+    padding (14, 10)
 
 style page_label_text:
+    font gui.interface_text_font
+    color "#ffffff"
     textalign 0.5
     layout "subtitle"
-    hover_color gui.hover_color
+    hover_color "#ffffff"
 
 style page_button:
     properties gui.button_properties("page_button")
     background Solid("#ffffff10")
     hover_background Solid("#cc0000")
     selected_background Solid("#cc0000")
-    xminimum 52
-    yminimum 52
+    xminimum 44
+    yminimum 44
+    padding (8, 6)
+
+style page_arrow_button:
+    xmargin 8
 
 style page_button_text:
     properties gui.text_properties("page_button")
@@ -789,6 +828,8 @@ style page_button_text:
 
 style slot_button:
     properties gui.button_properties("slot_button")
+    xsize 360
+    ysize 220
     background Solid("#ffffff08")
     hover_background Solid("#cc000032")
     selected_background Solid("#cc000055")
@@ -807,6 +848,12 @@ style slot_time_text:
 style slot_name_text:
     size 24
     color "#ffffff"
+
+style slot_empty_text:
+    font gui.interface_text_font
+    size 25
+    color "#d7d7d7"
+    textalign 0.5
 
 
 ## Экран настроек ##############################################################
@@ -1269,14 +1316,15 @@ screen confirm(message, yes_action, no_action):
 
     style_prefix "confirm"
 
-    add "gui/overlay/confirm.png"
+    add Solid("#000000aa")
 
     frame:
+        style "confirm_frame"
 
         vbox:
             xalign .5
             yalign .5
-            spacing 45
+            spacing 32
 
             label _(message):
                 style "confirm_prompt"
@@ -1284,7 +1332,7 @@ screen confirm(message, yes_action, no_action):
 
             hbox:
                 xalign 0.5
-                spacing 150
+                spacing 24
 
                 textbutton _("Да") action yes_action
                 textbutton _("Нет") action no_action
@@ -1300,20 +1348,35 @@ style confirm_button is gui_medium_button
 style confirm_button_text is gui_medium_button_text
 
 style confirm_frame:
-    background Frame([ "gui/confirm_frame.png", "gui/frame.png"], gui.confirm_frame_borders, tile=gui.frame_tile)
-    padding gui.confirm_frame_borders.padding
+    background Solid("#0b0b0bf2")
+    padding (48, 38)
+    xsize 620
     xalign .5
     yalign .5
 
 style confirm_prompt_text:
+    font gui.interface_text_font
+    size 30
+    color "#ffffff"
     textalign 0.5
     layout "subtitle"
 
 style confirm_button:
     properties gui.button_properties("confirm_button")
+    background Solid("#ffffff10")
+    hover_background Solid("#cc0000")
+    selected_background Solid("#cc0000")
+    xminimum 180
+    yminimum 58
+    padding (24, 12)
 
 style confirm_button_text:
     properties gui.text_properties("confirm_button")
+    font gui.interface_text_font
+    size 28
+    color "#ffffff"
+    hover_color "#ffffff"
+    selected_color "#ffffff"
 
 
 ## Экран индикатора пропуска ###################################################
