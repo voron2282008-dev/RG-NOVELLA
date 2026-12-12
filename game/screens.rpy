@@ -329,7 +329,7 @@ screen navigation():
 
             vbox:
                 style_prefix "main_nav"
-                spacing 14
+                spacing 16
 
                 if gui.show_name:
                     text _("JAR MAFIA") style "main_menu_title"
@@ -339,12 +339,15 @@ screen navigation():
                         xsize 82
                         ysize 4
                         padding (0, 0)
-                    null height 18
+                    null height 22
 
                 textbutton _("Начать") action Start()
                 textbutton _("Загрузить") action ShowMenu("load")
                 textbutton _("Настройки") action ShowMenu("preferences")
                 textbutton _("Выход") action Quit(confirm=not main_menu)
+
+                null height 28
+                text _("Версия [config.version]") style "main_menu_version"
 
     elif not main_menu:
         vbox:
@@ -392,13 +395,13 @@ style main_nav_button:
     background Solid("#ffffff10")
     hover_background Solid("#cc0000")
     selected_background Solid("#cc0000")
-    xsize 360
-    yminimum 66
-    padding (28, 14)
+    xsize 410
+    yminimum 70
+    padding (30, 16)
 
 style main_nav_button_text:
     font gui.interface_text_font
-    size 31
+    size 32
     color "#ffffff"
     hover_color "#ffffff"
     selected_color "#ffffff"
@@ -419,7 +422,7 @@ screen main_menu():
     tag menu
 
     add gui.main_menu_background
-    add Solid("#00000055")
+    add Solid("#00000088")
     use navigation
 
 style main_menu_frame is empty
@@ -429,10 +432,10 @@ style main_menu_title is main_menu_text
 style main_menu_version is main_menu_text
 
 style main_menu_frame:
-    xsize 500
-    ysize 650
+    xsize 540
+    ysize 720
     background Solid("#0b0b0bea")
-    padding (48, 42)
+    padding (56, 48)
 
 style main_menu_vbox:
     xalign 1.0
@@ -446,18 +449,21 @@ style main_menu_text:
 
 style main_menu_title:
     font gui.interface_text_font
-    size 68
+    size 72
     color "#ffffff"
     xalign 0.0
 
 style main_menu_subtitle:
     font gui.interface_text_font
-    size 23
+    size 24
     color "#c8c8c8"
     xalign 0.0
 
 style main_menu_version:
-    properties gui.text_properties("version")
+    font gui.interface_text_font
+    size 20
+    color "#a9a9a9"
+    xalign 0.0
 
 
 ## Экран игрового меню #########################################################
@@ -1729,7 +1735,7 @@ style nvl_window:
 
 style main_menu_frame:
     variant "small"
-    background "gui/phone/overlay/main_menu.png"
+    background Solid("#0b0b0bf2")
 
 style game_menu_outer_frame:
     variant "small"
