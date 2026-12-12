@@ -73,7 +73,6 @@ define config.has_voice = False
 
 ## Вход и выход в игровое меню.
 
-define config.enter_transition = dissolve
 define config.exit_transition = dissolve
 
 
