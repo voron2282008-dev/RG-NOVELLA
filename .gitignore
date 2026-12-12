@@ -30,3 +30,4 @@
 /*.keystore
 .vscode
 log.txt
+.vscode/settings.json
