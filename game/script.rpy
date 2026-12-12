@@ -62,20 +62,20 @@ label start:
     n "Время идет, а вид из окна не изменился."
     n "Зато наушники теряются каждый месяц."
 
-    scene train with Dissolve(1.5)
+    scene TrainInside with Dissolve(1.5)
 
 
     n "Прощай шумный город - привет спокойная деревня."
     n "Четыре часа поездки прошли незаметно, как будто проехал всего пару остановок."
 
-    scene traindoor with Dissolve(1)
+    scene TrainDoor with Dissolve(1)
 
 
     n "Моя вроде новая электричка, останавливается со страшным визгом тормозов, и сильным потряхиванием всего состава."
 
     train_talker "Яр. Следующая остановка: Луговая."
 
-    scene station with Dissolve (2)
+    scene Station1 with Dissolve (2)
 
     n "Никто кроме меня в Яру и не вышел, что на самом деле неудивительно."
     n "Эхом из электрички было слышно..."
@@ -112,7 +112,7 @@ label start:
     n "Блять, ненавижу это слово, само вырывается изо рта. Надо избавляться."
     n "Мы чуть постояли, поперебрасывались словами, и в итоге отправились в сторону дачи Димы."
 
-    scene les_malo_elok with dissolve 
+    scene ForestManyTrees with dissolve 
     pause 1.5
     
     
@@ -153,7 +153,7 @@ label start:
 
     dima "Пойдем."
 
-    scene dacha with dissolve
+    scene dachoInside with dissolve
     pause 1.0
 
     n "О, да. Запах курева сразу ударил мне в нос."
@@ -235,7 +235,7 @@ label start:
 
     n "В итоге все начали собираться, и мы вышли на улицу."
 
-    scene dachaoutside with dissolve
+    scene dachaOutside with dissolve
     show danyaneutral at left_no_legs
     with dissolve
     show dimaneutral at right_no_legs
