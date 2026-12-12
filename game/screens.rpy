@@ -96,24 +96,44 @@ style frame:
 ## https://www.renpy.org/doc/html/screen_special.html#say
 
 transform notifi_anim:
-    alpha 0.0          # Начальная прозрачность (полностью невидимо)
-    xoffset 50         # Небольшой сдвиг вправо для плавного выезда (можно убрать)
+    alpha 0.0
+    xoffset 70
     on show:
         easein 0.4 alpha 1.0 xoffset 0
     on hide:
-        easeout 0.4 alpha 0.0 xoffset 50
+        easeout 0.35 alpha 0.0 xoffset 70
 
 screen notifi(notifi):
-    zorder 100         # Чтобы уведомление всегда было поверх диалогов и персонажей
+    zorder 100
 
     frame at notifi_anim:
-        xalign 1.0     # Строго по правому краю (обязательно с точкой .0)
-        ypos 40
-        padding (25, 15)
-        text "[notifi]"
+        xpos 0.98
+        xanchor 1.0
+        ypos 42
+        xminimum 330
+        xmaximum 620
+        yminimum 84
+        ymaximum 84
+        background Solid("#0b0b0bf2")
+        padding (20, 16)
 
-    # Автоматически скрывает экран через 3 секунды (запустит анимацию on hide)
-    timer 3.0 action Hide("notifi")
+        hbox:
+            spacing 18
+
+            frame:
+                background Solid("#cc0000")
+                xsize 6
+                ysize 52
+
+            text "[notifi]" style "notifi_text"
+
+    timer 3.5 action Hide("notifi")
+
+style notifi_text:
+    font gui.interface_text_font
+    size 28
+    color "#ffffff"
+    yalign 0.5
 
 screen say(who, what):
 
@@ -305,11 +325,21 @@ screen navigation():
     if renpy.get_screen("main_menu"):
         frame:
             align (0.05, 0.5)
+            style "main_menu_frame"
 
             vbox:
                 style_prefix "main_nav"
-                align (0.1, 0.5)
-                spacing gui.navigation_spacing
+                spacing 14
+
+                if gui.show_name:
+                    text _("JAR MAFIA") style "main_menu_title"
+                    text _("Визуальная новелла") style "main_menu_subtitle"
+                    frame:
+                        background Solid("#cc0000")
+                        xsize 82
+                        ysize 4
+                        padding (0, 0)
+                    null height 18
 
                 textbutton _("Начать") action Start()
                 textbutton _("Загрузить") action ShowMenu("load")
@@ -339,9 +369,42 @@ style navigation_button_text is gui_button_text
 style navigation_button:
     size_group "navigation"
     properties gui.button_properties("navigation_button")
+    background Solid("#ffffff10")
+    hover_background Solid("#cc0000")
+    selected_background Solid("#cc0000")
+    xsize 360
+    yminimum 66
+    padding (28, 14)
 
 style navigation_button_text:
     properties gui.text_properties("navigation_button")
+    font gui.interface_text_font
+    size 31
+    color "#ffffff"
+    hover_color "#ffffff"
+    selected_color "#ffffff"
+    xalign 0.0
+
+style main_nav_button is gui_button
+style main_nav_button_text is gui_button_text
+
+style main_nav_button:
+    background Solid("#ffffff10")
+    hover_background Solid("#cc0000")
+    selected_background Solid("#cc0000")
+    xsize 360
+    yminimum 66
+    padding (28, 14)
+
+style main_nav_button_text:
+    font gui.interface_text_font
+    size 31
+    color "#ffffff"
+    hover_color "#ffffff"
+    selected_color "#ffffff"
+    insensitive_color "#ffffff80"
+    xalign 0.0
+    yalign 0.5
 
 
 ## Экран главного меню #########################################################
@@ -356,20 +419,8 @@ screen main_menu():
     tag menu
 
     add gui.main_menu_background
-
-    ## Эта пустая рамка затеняет главное меню.
-
-
-    ## Оператор use вставляет другой экран внутри данного. Реальное содержимое
-    ## главного меню находится на экране навигации.
+    add Solid("#00000055")
     use navigation
-
-    if gui.show_name:
-
-        vbox:
-            style "main_menu_vbox"
-
-
 
 style main_menu_frame is empty
 style main_menu_vbox is vbox
@@ -378,10 +429,10 @@ style main_menu_title is main_menu_text
 style main_menu_version is main_menu_text
 
 style main_menu_frame:
-    xsize 420
-    yfill True
-
-    background "gui/overlay/main_menu.png"
+    xsize 500
+    ysize 650
+    background Solid("#0b0b0bea")
+    padding (48, 42)
 
 style main_menu_vbox:
     xalign 1.0
@@ -394,7 +445,16 @@ style main_menu_text:
     properties gui.text_properties("main_menu", accent=True)
 
 style main_menu_title:
-    properties gui.text_properties("title")
+    font gui.interface_text_font
+    size 68
+    color "#ffffff"
+    xalign 0.0
+
+style main_menu_subtitle:
+    font gui.interface_text_font
+    size 23
+    color "#c8c8c8"
+    xalign 0.0
 
 style main_menu_version:
     properties gui.text_properties("version")
@@ -495,22 +555,26 @@ style return_button is navigation_button
 style return_button_text is navigation_button_text
 
 style game_menu_outer_frame:
-    bottom_padding 45
-    top_padding 180
-
-    background "gui/overlay/game_menu.png"
+    bottom_padding 52
+    top_padding 170
+    background Solid("#090909e8")
 
 style game_menu_navigation_frame:
     xsize 420
     yfill True
 
 style game_menu_content_frame:
-    left_margin 60
-    right_margin 30
-    top_margin 15
+    left_margin 54
+    right_margin 54
+    top_margin 12
+    xfill True
+    xmaximum 1380
+    background Solid("#121212c8")
+    padding (28, 24)
 
 style game_menu_viewport:
-    xsize 1380
+    xfill True
+    xmaximum 1380
 
 style game_menu_vscrollbar:
     unscrollable gui.unscrollable
@@ -523,8 +587,8 @@ style game_menu_label:
     ysize 180
 
 style game_menu_label_text:
-    size 75
-    color gui.accent_color
+    size 68
+    color "#ffffff"
     yalign 0.5
 
 style return_button:
@@ -600,6 +664,7 @@ screen file_slots(title):
     use game_menu(title):
 
         fixed:
+            style "file_slots_fixed"
 
             ## Это гарантирует, что ввод будет принимать нажатие Enter перед
             ## остальными кнопками.
@@ -622,9 +687,9 @@ screen file_slots(title):
                 style_prefix "slot"
 
                 xalign 0.5
-                yalign 0.5
+                yalign 0.24
 
-                spacing gui.slot_spacing
+                spacing 34
 
                 for i in range(gui.file_slot_cols * gui.file_slot_rows):
 
@@ -673,31 +738,35 @@ screen file_slots(title):
                     textbutton _(">") action FilePageNext()
                     key "save_page_next" action FilePageNext()
 
-                if config.has_sync:
-                    if CurrentScreenName() == "save":
-                        textbutton _("Загрузить в Sync"):
-                            action UploadSync()
-                            xalign 0.5
-                    else:
-                        textbutton _("Скачать из Sync"):
-                            action DownloadSync()
-                            xalign 0.5
+                if config.has_sync and CurrentScreenName() == "save":
+                    textbutton _("Загрузить в Sync"):
+                        action UploadSync()
+                        xalign 0.5
 
 
 style page_label is gui_label
 style page_label_text is gui_label_text
 style page_button is gui_button
 style page_button_text is gui_button_text
+style page_vbox is vbox
 
 style slot_button is gui_button
 style slot_button_text is gui_button_text
 style slot_time_text is slot_button_text
 style slot_name_text is slot_button_text
 
+style file_slots_fixed:
+    xfill True
+    yfill True
+    bottom_margin 150
+
 style page_label:
     xpadding 75
     ypadding 5
     xalign 0.5
+
+style page_vbox:
+    bottom_margin 52
 
 style page_label_text:
     textalign 0.5
@@ -706,15 +775,38 @@ style page_label_text:
 
 style page_button:
     properties gui.button_properties("page_button")
+    background Solid("#ffffff10")
+    hover_background Solid("#cc0000")
+    selected_background Solid("#cc0000")
+    xminimum 52
+    yminimum 52
 
 style page_button_text:
     properties gui.text_properties("page_button")
+    color "#ffffff"
+    hover_color "#ffffff"
+    selected_color "#ffffff"
 
 style slot_button:
     properties gui.button_properties("slot_button")
+    background Solid("#ffffff08")
+    hover_background Solid("#cc000032")
+    selected_background Solid("#cc000055")
+    padding (18, 16)
 
 style slot_button_text:
     properties gui.text_properties("slot_button")
+    color "#ffffff"
+    hover_color "#ffffff"
+    selected_color "#ffffff"
+
+style slot_time_text:
+    size 22
+    color "#d7d7d7"
+
+style slot_name_text:
+    size 24
+    color "#ffffff"
 
 
 ## Экран настроек ##############################################################
@@ -836,6 +928,8 @@ style pref_label:
 
 style pref_label_text:
     yalign 1.0
+    size 28
+    color "#ffffff"
 
 style pref_vbox:
     xsize 338
@@ -845,31 +939,57 @@ style radio_vbox:
 
 style radio_button:
     properties gui.button_properties("radio_button")
-    foreground "gui/button/radio_[prefix_]foreground.png"
+    background Solid("#ffffff10")
+    hover_background Solid("#cc0000")
+    selected_background Solid("#cc0000")
+    xminimum 320
+    yminimum 58
+    padding (22, 12)
 
 style radio_button_text:
     properties gui.text_properties("radio_button")
+    color "#ffffff"
+    hover_color "#ffffff"
+    selected_color "#ffffff"
 
 style check_vbox:
     spacing gui.pref_button_spacing
 
 style check_button:
     properties gui.button_properties("check_button")
-    foreground "gui/button/check_[prefix_]foreground.png"
+    background Solid("#ffffff10")
+    hover_background Solid("#cc0000")
+    selected_background Solid("#cc0000")
+    xminimum 320
+    yminimum 58
+    padding (22, 12)
 
 style check_button_text:
     properties gui.text_properties("check_button")
+    color "#ffffff"
+    hover_color "#ffffff"
+    selected_color "#ffffff"
 
 style slider_slider:
     xsize 525
+    bar_vertical False
+    left_bar Solid("#cc0000")
+    right_bar Solid("#ffffff22")
+    thumb Solid("#ffffff")
+    thumb_offset 12
 
 style slider_button:
     properties gui.button_properties("slider_button")
     yalign 0.5
     left_margin 15
+    background Solid("#ffffff10")
+    hover_background Solid("#cc0000")
+    padding (18, 10)
 
 style slider_button_text:
     properties gui.text_properties("slider_button")
+    color "#ffffff"
+    hover_color "#ffffff"
 
 style slider_vbox:
     xsize 675
