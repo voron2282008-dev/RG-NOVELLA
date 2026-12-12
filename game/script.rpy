@@ -594,7 +594,8 @@ label start:
             tanya "Походу, реально серийный убийца завёлся, полный пиздец, не думала, что в Яру такое может быть."
             dima "Данек, а где ты эту фотку нашел?"
             n "В это время Саша кидал косые взгляды на Диму из-за подозрений по поводу ножа."
-            show sashaneutral at left_no_legs
+            hide dimaneutral with dissolve
+            show sashaneutral at right_no_legs
             with dissolve
             danya "Да ты же знаешь, как в деревне всё быстро разлетается, мне бабушка показала, там уже попросил мне скинуть."
 
@@ -607,8 +608,6 @@ label start:
             # Я пошел на место один.
             # Я – «я до дома схожу, поем да приду»
             kolya "Могут ли шакалы быть в этом замешаны, может, Чирок какой-нибудь хуйни ляпнул."
-            show sashaneutral at right_no_legs
-            with dissolve
             sasha "Ага и за это ему голову оторвали, буквально епта."
             hide sashaneutral
             show dimaneutral at right_no_legs
