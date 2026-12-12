@@ -128,7 +128,7 @@ default preferences.text_cps = 0
 ## ожидание, допустимый диапазон от 0 до 30.
 
 default preferences.afm_time = 15
-
+default preferences.gl_powersave = False
 
 ## Директория сохранений #######################################################
 ##

@@ -304,13 +304,11 @@ style quick_button_text:
 screen navigation():
     if renpy.get_screen("main_menu"):
         frame:
-            background Transform("gui/nvl.png", zoom=0.3)
-            align (0.5, 0.95)
-            xysize (600, 350)
+            align (0.05, 0.5)
 
             vbox:
                 style_prefix "main_nav"
-                align (0.5, 0.5)
+                align (0.1, 0.5)
                 spacing gui.navigation_spacing
 
                 textbutton _("Начать") action Start()

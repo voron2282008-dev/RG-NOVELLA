@@ -65,13 +65,13 @@ define gui.text_font = "ttf/bang_whack_pow.ttf"
 define gui.name_text_font = "ttf/DEAD_SECRETARY_Cyr.ttf"
 
 ## Шрифт для текста вне игры.
-define gui.interface_text_font = "DejaVuSans.ttf"
+define gui.interface_text_font = "ttf/a_AvanteNrMedium.ttf"
 
 ## Размер нормального текста диалога.
-define gui.text_size = 33
+define gui.text_size = 40
 
 ## Размер текста для имён персонажей.
-define gui.name_text_size = 45
+define gui.name_text_size = 50
 
 ## Размер текста в пользовательском интерфейсе.
 define gui.interface_text_size = 33
