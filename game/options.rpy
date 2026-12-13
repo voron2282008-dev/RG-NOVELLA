@@ -13,7 +13,7 @@
 ##
 ## Функция _(), окружающая строку, отмечает её как необходимую для перевода.
 
-define config.name = _("Jar Mafia")
+define config.name = _("Shadows of the Yar")
 
 
 ## Показывать ли вышеуказанное название игры на экране главного меню. Установите
@@ -38,7 +38,7 @@ define gui.about = _p("""
 ## в сборочных пакетах. Оно должно содержать текст формата ASCII и не должно
 ## содержать пробелы, двоеточия и точки с запятой.
 
-define build.name = "JarMafia"
+define build.name = "ShadowsOfTheYar"
 
 
 ## Звуки и музыка ##############################################################
@@ -73,22 +73,24 @@ define config.has_voice = False
 
 ## Вход и выход в игровое меню.
 
-define config.exit_transition = dissolve
+define config.enter_transition = Dissolve(.26)
+define config.exit_transition = Dissolve(.20)
 
 
 ## Переход между экранами игрового меню.
 
-define config.intra_transition = dissolve
+define config.intra_transition = Dissolve(.16)
 
 
 ## Переход, используемый после загрузки слота сохранения.
 
-define config.after_load_transition = None
+define config.after_load_transition = Dissolve(.32)
 
 
 ## Используется при входе в главное меню после того, как игра закончится.
 
-define config.end_game_transition = dissolve
+define config.end_game_transition = Fade(.32, .12, .46, color="#06090f")
+define config.end_splash_transition = Dissolve(.55)
 
 
 ## Переменная, устанавливающая переход, когда старта игры не существует. Вместо
@@ -110,8 +112,8 @@ define config.window = "auto"
 
 ## Переходы, используемые при показе и скрытии диалогового окна
 
-define config.window_show_transition = Dissolve(.2)
-define config.window_hide_transition = Dissolve(.2)
+define config.window_show_transition = Dissolve(.15)
+define config.window_hide_transition = Dissolve(.12)
 
 
 ## Стандартные настройки #######################################################
@@ -150,7 +152,7 @@ define config.save_directory = "JarMafia-1796907803"
 ##
 ## Иконка, показываемая на панели задач или на доке.
 
-define config.window_icon = "gui/window_icon.png"
+define config.window_icon = "gui/title/emblem.png"
 
 
 ## Конфигурация сборки #########################################################

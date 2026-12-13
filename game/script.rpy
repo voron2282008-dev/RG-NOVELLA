@@ -1,28 +1,45 @@
 # Сценарий игры располагается в этом файле.
-define kolya = Character("Коля", color="#00CED1")
-define tanya = Character("Таня", color="#FF00FF")
-define dima = Character("Дима", color="#FFA500")
-define sasha = Character("Саша",color="#00FF00")
-define ilya = Character("Илья", color="#FF0000")
-define danya = Character("Даня", color="#20B2AA")
-define kobelev = Character("Артём", color="#FF1493")
-define vanya = Character("Ваня", color="#FAFAD2")
-define varaksin = Character("Вараксин", color="#BDB76B")
+define kolya = Character("Коля", cb_actor="kolya")
+define tanya = Character("Таня", cb_actor="tanya")
+define dima = Character("Дима", cb_actor="dima")
+define sasha = Character("Саша", cb_actor="sasha")
+define ilya = Character("Илья", cb_actor="ilya")
+define danya = Character("Даня", cb_actor="danya")
+define kobelev = Character("Артём", cb_actor="kobelev")
+define vanya = Character("Ваня")
+define varaksin = Character("Вараксин")
 define n = Character(None, what_italic=True, what_color="#ffffff") #Рассказчик (мои мысли)
 define train_talker = Character("Громкоговоритель", what_italic=True, what_color="#ffffff")
-define tya = Character("Тетя Ира", color="#853232")
-define policia = Character("???", color="#0000FF")
-define config.end_splash_transition = Dissolve(1.0)
+define tya = Character("Тетя Ира")
+define policia = Character("???")
+
+define detail_cut = Dissolve(.28)
+define location_change = Dissolve(.62)
+define time_jump = Fade(.34, .14, .48, color="#06090f")
+
+# Движение задаёт ATL, а Pause даёт всей группе один общий переход.
+define cast_change = Pause(.34)
+define cast_exit = Pause(.24)
 
 default sillouette = False
 default tell_about_knife = False
 default tell_about_blood_trail = False
 default dropout_knife = False
 
+transform cast_motion(dx, base_y, dy=0):
+    subpixel True
+    offset (0, base_y)
+    alpha 1.0
+    on show:
+        alpha 0.0 offset (dx, base_y + dy)
+        easeout (.34 if _preferences.transitions and not renpy.is_skipping() else 0) alpha 1.0 offset (0, base_y)
+    on hide:
+        easein (.24 if _preferences.transitions and not renpy.is_skipping() else 0) alpha 0.0 offset (dx, base_y + dy)
+
 transform left_no_legs:
     xalign 0.08  
     yalign 1.0   
-    yoffset 320  
+    cast_motion(-96, 320)
 transform center_face:
     xalign 0.5     
     yalign 0.0    
@@ -31,25 +48,18 @@ transform center_face:
 transform right_no_legs:
     xalign 0.92  
     yalign 1.0     
-    yoffset 380   
+    cast_motion(96, 380)
 transform center_pos:
     xalign 0.5     
     yalign 1.0     
-    yoffset 380  
-define config.enter_transition = Dissolve(1.0)
-
-#Стартовое интро
-label splashscreen:
-    scene black
-    pause 0.5
-    scene logo with Dissolve(1.0)
-    pause 3.0
-    scene black with Dissolve(1.0)
-    return
+    cast_motion(0, 380, 36)
 
 # Здесь начинается игра
 label start:
+    play ambience railway fadein 1.8 volume .42
     scene black
+    show train_inside at intro_carriage
+    with Dissolve(.48)
 
     n "Вот и почти прошел очередной год."
     n "Ну а в РГ всё как обычно, Янка находится в самом низу пищевой цепи, Вараксин так и не вернул долги."
@@ -60,44 +70,52 @@ label start:
 
     train_talker "Просёлок. Следующая остановка: Яр."
 
-    scene headphones with Dissolve(1)
+    scene headphones at jar_camera with location_change
 
     n "Время идёт, а вид из окна не изменился."
     n "Зато наушники теряются каждый месяц."
 
-    scene train_inside with Dissolve(1.5)
+    scene train_inside at jar_camera with location_change
 
 
     n "Прощай шумный город - привет спокойная деревня."
     n "Четыре часа поездки прошли незаметно, как будто проехал всего пару остановок."
 
-    scene train_door with Dissolve(1)
+    scene train_door at jar_camera with detail_cut
 
 
     n "Моя вроде бы новая электричка останавливается со страшным визгом тормозов и сильным потряхиванием всего состава."
 
     train_talker "Яр. Следующая остановка: Луговая."
 
-    scene stat1 with Dissolve (2)
+    stop ambience fadeout 1.4
+    play sound "audio/sfx/DoorOpening.mp3" volume .32
+    scene winter station with Fade(.32, .08, .68, color="#06090f")
+    play ambience winter_wind fadein 1.2 volume .34
 
     n "Никто кроме меня в Яру и не вышел, что на самом деле неудивительно."
     n "Эхом из электрички было слышно..."
 
     train_talker "Осторожно, двери закрываются."
 
+    play sound "audio/sfx/Door cloosing.mp3" volume .32
+    play foley train_pass volume .32
     n "Она уехала в темноту."
     n "Вдали тёмной лесной гущи было видно два силуэта. Это были Дима и Саша."
     n "Они ждали меня."
 
-    show dimaneutral at left_no_legs
+    show dimaneutral smile at left_no_legs
     show sashaneutral at right_no_legs
-    with Dissolve (1)
+    with cast_change
     dima "Здарова, Шкура!"
     n "Дима протянул мне руку."
     n "Пидор блять, он так и не забыл про этот подъёб."
     n "Саша тоже протянул мне руку."
+    show sashaneutral smile with expression_change
     n "Он улыбается, я понимаю, что он рад меня видеть."
 
+    show kolyaneutral smile at center_pos
+    with cast_change
     kolya "Ахахаха, и тебе привет, Ушастик!"
     n "Дима улыбнулся."
     sasha "Здарова."
@@ -109,19 +127,20 @@ label start:
     kolya "Вы помирились что-ли?"
     dima "Ну, не то, чтобы. Так, нейтрально относимся друг к другу."
     dima "Хе-Хе-Хе"
+    show sashaneutral tense with expression_change
     sasha "Заебали, пошли уже."
     kolya "Газ."
 
     n "Блять, ненавижу это слово, само вырывается изо рта. Надо избавляться."
     n "Мы чуть постояли, поперебрасывались словами, и в итоге отправились в сторону дачи Димы."
 
-    scene forestmt with dissolve 
-    pause 1.5
+    play sound footsteps volume .54
+    scene winter forest with location_change
     
     
     show dimaneutral at left_no_legs
     show sashaneutral at right_no_legs
-    with dissolve
+    with cast_change
 
     n "Мы прошли только половину пути, а ботинки уже набиты снегом."
     n "Но это мне не помешает насладиться зимним Яром."
@@ -143,49 +162,53 @@ label start:
 
     n "Ну вот мы и на месте."
 
-    scene dacha_outside with dissolve
-    pause 1.0
+    scene winter dacha with location_change
 
     show dimaneutral at left_no_legs
     show sashaneutral at right_no_legs
-    with dissolve
+    with cast_change
 
+    play foley distant_bark volume .14
     n "Дача Димы, столько воспоминаний об этом месте."
     n "Что тут только не происходило, и Пригожин тут умер, и Янку драли."
     n "Просто ужас."
 
+    $ renpy.music.set_audio_filter("music", renpy.audio.filter.Lowpass(430))
+    play music dacha_song fadeout .55 fadein .8 volume .30
     dima "Пойдём."
 
-    scene dacha_inside with dissolve
-    pause 1.0
+    stop ambience fadeout .8
+    $ renpy.music.set_audio_filter("music", None, replace=True, duration=.85)
+    play foley wood_creak volume .22
+    scene interior dacha with location_change
 
     n "О, да. Запах курева сразу ударил мне в нос."
     n "В ушах зазвенела музыка."
     n "Данёк включил свою новую демку."
     n "Все, кто сидел на даче здороваются со мной."
 
-    show kobelevneutral at center_pos
-    with dissolve
+    show kobelevneutral smile at center_pos
+    with cast_change
 
     kobelev "Привет."
     n "Он пожал мне руку и приобнял."
 
-    hide kobelevneutral with dissolve
+    hide kobelevneutral with cast_exit
 
     n "За ним уже стояла Таня."
 
-    show tanyaneutral at center_pos
-    with dissolve
+    show tanyaneutral smile at center_pos
+    with cast_change
 
     tanya "Привет, Коля!"
-    n "Она приобнимает меня и улыбается." #добавить ей улыбку
+    n "Она приобнимает меня и улыбается."
     
-    hide tanyaneutral with dissolve
+    hide tanyaneutral with cast_exit
 
     n "А за ней Данек."
 
-    show danyaneutral at center_pos
-    with dissolve
+    show danyaneutral surprise at center_pos
+    with cast_change
 
     danya "Оу щит, мабой, кого я вижу?"
 
@@ -193,6 +216,7 @@ label start:
 
     kolya "Здарова, биг бой."
 
+    show danyaneutral smile with expression_change
     n "Мы оба улыбнулись."
 
     kolya "А где все остальные?"
@@ -209,13 +233,13 @@ label start:
     n "Комната озарилось хохотом."
     kolya "Да соси, бля."
 
-    scene black with dissolve
+    scene black with location_change
 
     show screen notifi("Прошло 2 часа") 
     pause 1.0
-    scene dacha_inside with dissolve
+    scene interior dacha with location_change
     show danyaneutral at center_pos
-    with dissolve
+    with cast_change
 
     n "Дане позвонили."
     danya "Ало?"
@@ -225,12 +249,12 @@ label start:
     danya "Все, давайте барни, мне пора отчаливать домой."
 
     show tanyaneutral at left_no_legs
-    with dissolve
+    with cast_change
 
     tanya "Мы, пожалуй, тоже пойдём домой."
 
     show kobelevneutral at right_no_legs
-    with dissolve
+    with cast_change
 
     kobelev "Идём?"
 
@@ -238,17 +262,19 @@ label start:
 
     n "В итоге все начали собираться, и мы вышли на улицу."
 
-    scene dacha_outside with dissolve
+    stop music fadeout 1.0
+    play ambience winter_wind fadein 1.0 volume .34
+    scene winter dacha with location_change
     show danyaneutral at left_no_legs
-    with dissolve
     show dimaneutral at right_no_legs
-    with dissolve
+    with cast_change
 
     danya "Давайте, щеглы, завтра утром ещё потусим."
 
     n "Все по очереди прощаются с Даньком, пока не наступает моя очередь."
 
     kolya "Давай бротелло, завтра нанюхачимся."
+    show danyaneutral smile with expression_change
     danya "Ха-ха-ха, делаем грязюку, бро."
 
     n "Дима пошёл с Даней, он решил пойти к бабушке."
@@ -256,15 +282,16 @@ label start:
     kolya "До завтра, Димахер."
     dima "Йееее, давай."
 
-    hide danyaneutral with dissolve
-    hide dimaneutral with dissolve
+    hide danyaneutral
+    hide dimaneutral
+    with cast_exit
 
     n "Я жму им руки, и иду к остальным, пока Даня и Дима уходят во тьму."
 
     show sashaneutral at center_pos
     show tanyaneutral at left_no_legs
     show kobelevneutral at right_no_legs
-    with dissolve
+    with cast_change
 
     sasha "Ну что, идём?"
     tanya "Пойдём."
@@ -274,16 +301,22 @@ label start:
     n "Он выглядит всё так же, как всегда."
     n "Помню он рассказывал, что пока его не было в Яру, когда был потоп, все бревна унесло течением. Бред."
     n "Мы постояли около дома, пуская шутки, Тема ушел в дом, а мы пошли дальше."
-    hide kobelevneutral at right_no_legs
+    hide kobelevneutral with cast_exit
 
-    scene dom_yanka_night_noleg with dissolve
+    play sound footsteps volume .48
+    scene winter night with location_change
+    play foley distant_bark volume .10
     n "Вдали, среди пары фонарей, мы заметили дом Янки."
 
     n "Медленно подходили к дому, общаясь о чем."
     n "Таня обратила внимание на что-то торчащее из сугроба, мы с Сашей не сразу заметили."
+    show tanyaneutral surprise at left_no_legs
+    show sashaneutral tense at right_no_legs
+    with cast_change
     tanya "Эй, ребята, смотрите, что это?"
     
-    scene dom_yanka_night_withleg with dissolve
+    $ jar_tension(True)
+    scene winter night_detail with detail_cut
     n "Мы замедлили темп шага, и я пригляделся."
     n "Это была чья-то нога."
     kolya "Ребят, это нога чья-то походу."
@@ -291,11 +324,22 @@ label start:
 
     tanya "Всё может быть, может, подойдём и проверим его?"
     n "Мы с Сашей идём первые, не торопясь, подходя всё ближе, я чувствую что-то странное, и тут все трое видят знакомое лицо."
-    scene yanka_death with dissolve
+    $ renpy.music.set_volume(.0, delay=.35, channel="music")
+    stop ambience fadeout .38
+    show screen yar_cinema
+    scene yanka_death at jar_camera with detail_cut
+    camera at yar_shock
     sasha "Ебать, это Янка...?"
 
     n "Она лежала без движения, на горле был глубокий порез, а рядом красный снег от крови."
+    play pulse heartbeat fadein .55 volume .34
     n "Всех троих охватил страх, мы стояли так какое-то время в полном оцепенении, сердце билось так сильно, как никогда раньше."
+    camera
+    scene winter night_detail with location_change
+    play ambience winter_wind fadein 1.5 volume .22
+    show tanyaneutral scared at left_no_legs
+    show sashaneutral scared at right_no_legs
+    with cast_change
     tanya "Надо вызвать скорую."
 
     n "Он хватает Таню за запястье."
@@ -304,6 +348,7 @@ label start:
 
 
     n "Я стою так ещё секунд пять, и Саша уже подходит ко мне, чтобы слегка толкнуть, чтобы привести меня в чувство."
+    show sashaneutral angry with expression_change
     sasha "Ты слышишь меня?"
     sasha "Идём быстро."
 
@@ -314,23 +359,26 @@ label start:
     n "Я попытался приглядеться, но Саша продолжал меня толкать."
     
     n "Мы быстро уходим домой, молча."
-    hide sashaneutral with dissolve
-    hide tanyaneutral with dissolve
-    scene my_house with dissolve
+    hide screen yar_cinema
+    $ jar_tension(False)
+    scene winter home with time_jump
+    stop ambience fadeout 1.0
 
     n "Когда я вошёл домой, все уже спали."
     n "Быстро сняв куртку я прошел к себе на второй этаж."
 
-    scene ladder with dissolve
+    play foley wood_creak volume .31
+    scene ladder at jar_camera with detail_cut
     n "На лестнице я споткнулся, чуть не упав, но вовремя схватился за перила."
 
-    scene kolya_bed with dissolve
+    scene kolya_bed at jar_camera with location_change
     n "Лежа на кровати, я думал о том, кого мог видеть вдали той тропы."
-    scene phone_bed with dissolve
+    scene phone_bed at jar_camera with detail_cut
     n "В руках был телефон, открыв чат с РГ, я начинаю набирать «Ребят…» пальцы остановились."
     n "Сейчас я не знаю, стоит ли об этом рассказывать, вдруг это будет просто ненужной паникой."
     n "Ничто ни к чему не приведёт и будет сеять лишь ложные догадки."
 
+    $ open_chat("РГ")
     menu:
         "Рассказать о силуэте":
             $sillouette = True
@@ -346,10 +394,12 @@ label start:
         sasha "Может это был кто-то из РГ?"
         kolya "Не знаю."
         sasha "Ладно, забудь, тебе померещилось."
+        $ yar_chat = None
         jump breakfast
 
     label dont_tell_about_silhouette:
-        scene kolya_bed with dissolve
+        $ yar_chat = None
+        scene kolya_bed at jar_camera with detail_cut
         kolya "..."
         n "Я стираю сообщение, не дописав даже второго слова и ложусь спать."
         jump breakfast
@@ -357,24 +407,25 @@ label start:
 
     label breakfast:
 
-        scene my_house with dissolve
+        call jar_morning(_("ДЕНЬ ВТОРОЙ")) from morning_after_arrival
+        scene winter home with location_change
         n "Наутро всё как обычно."
         n "Спускаясь со второго этажа, тетя зовет меня поесть."
         n "Я прохожу за стол, где уже стояла тарелка с едой."
         n "Тетя уже приготовила завтрак."
 
-        scene eat_with_tetya with dissolve
+        scene interior kitchen with location_change
         tya "Ты слышал, что произошло сегодня ночью? Такой ужас, девочку убили прямо возле её дома."
         kolya "Нет, пока ничего не слышал, а кто это девочка была?"
         tya "Ой, не знаю её, Яна Кургузова. Может, ты про неё что-то знаешь?"
         kolya "Да не, не знаю."
         tya "Ладно, ты аккуратнее будь, сильно допоздна тоже не гуляй."
         n "Я кивнул и начал есть, не особо обращая внимание на разговор."
-        scene kolya_bed with dissolve
+        scene kolya_bed at jar_camera with location_change
         n "После того как я поел, я пошёл в свою комнату, где уже лежал на кровати и думал о том, что произошло сегодня ночью."
         n "Я не мог понять, кто мог это сделать и почему."
 
-        scene phone_bed with dissolve
+        scene phone_bed at jar_camera with detail_cut
         n "Пока я сидел за столом то долго думал о том, что может быть дальше."
         n "Будут ли ещё подобные преступления, кто может оказаться следующим, и вдруг это дело компании «шакалов», стоит ли нам их снова остерегаться."
 
@@ -382,17 +433,17 @@ label start:
         n "Я решил не писать в чат, а просто сходить к остальным, чтобы узнать, что произошло и что они думают по этому поводу."
         n "Недолго думая, я сходил к себе, взял портфель и пошёл к остальным."
 
-        scene dom_yanka_day_withpolice with dissolve
+        play ambience winter_wind fadein 1.0 volume .34
+        play sound footsteps volume .48
+        scene winter police with location_change
         n "И всё произошло недалеко от моего дома, поэтому, как только я вышел со двора, сразу увидел большую толпу людей возле дома Яны."
 
         n "Такое ощущение, что пришла вся деревня и все, кто был в РГ."
 
-        show dimaneutral at left_no_legs
-        with dissolve
-        show sashaneutral at right_no_legs
-        with dissolve
-        show tanyaneutral at center_pos
-        with dissolve
+        show dimaneutral tense at left_no_legs
+        show sashaneutral tense at right_no_legs
+        show tanyaneutral sad at center_pos
+        with cast_change
         n "Там стояли Дима, Саша, Таня, Даня, Илья и Тема Кобелев."
 
         n "Все поздоровались со мной и вдруг Саша начинает говорить."
@@ -403,6 +454,7 @@ label start:
         kobelev "Мда, теперь на одну бабу меньше."
         n "Все невольно посмеялись."
         dima "Щас очкастому некого ебать будет."
+        show tanyaneutral scared with expression_change
         sasha "Мне интересно, при каких обстоятельствах это могло произойти."
         tanya "Главное, чтобы это был единичный случай."
         n "Все начали обсуждать произошедшее, и я решил не вмешиваться в разговор."
@@ -410,43 +462,53 @@ label start:
         n "Постояв ещё какое-то время, всех начали разгонять с места."
         n "Мы договорились встретиться с остальными позже, а пока все снова пошли по домам."
         n "Через час, когда все разошлись, я решил сходить к тому месту, где видел некий силуэт."
-        hide dimaneutral with dissolve
-        hide sashaneutral with dissolve
-        hide tanyaneutral with dissolve
-        scene forestmt with dissolve
+        hide dimaneutral
+        hide sashaneutral
+        hide tanyaneutral
+        with cast_exit
+        play sound footsteps volume .48
+        scene winter forest with location_change
         n "Проходя по той тропе я ничего особо не заметил и не нашел ничего, что могло бы быть связано с происшествием."
         n "Я решил закурить, проходя чуть дальше к нижней улице, я почувствовал что-то под ногами."
 
-        scene knife_snow with dissolve
+        $ jar_tension(True)
+        scene knife_snow at jar_camera with detail_cut
         n "Оно было заметено снегом, немного расчистив его ногой, я увидел, что это был нож."
         n "Наклонившись, я заметил, что на нём ещё были следы крови."
         kolya "Фу бля."
-        scene knife_hands with dissolve
+        scene knife_hands at jar_camera with detail_cut
         n "Сняв портфель, я стал искать, во что можно его положить, не трогая."
-        scene knife_backpack with dissolve
+        scene knife_backpack at jar_camera with detail_cut
         n "Я нашел пластиковый пакет, положив нож в него, я завязал его и положил в портфель."
 
-        scene forestmt with dissolve
+        scene winter forest with location_change
         n "Убрав его в портфель, я докуриваю сигарету и иду домой."
-        pause 1.0
-        scene kolya_bed with dissolve
+        stop ambience fadeout .8
+        $ jar_tension(False)
+        scene kolya_bed at jar_camera with time_jump
         n "Уже сидя на кровати в комнате, я начинаю задумываться."
         n "Зачем взял этот нож, что с ним делать и если его найдут, подумают ли на меня?"
-        scene phone_bed with dissolve
+        scene phone_bed at jar_camera with detail_cut
         n "Время идёт ближе к вечеру, и на телефон приходит сообщение — это был Саша."
 
+        $ open_chat("Саша")
         sasha "Мы с Таней скоро будем выходить, собирайся."
         kolya "Оке."
+        $ yar_chat = None
 
-        scene kolya_bed with dissolve
+        scene kolya_bed at jar_camera with detail_cut
         n "Я начинаю собираться и не знаю, стоит ли брать с собой портфель."
         n "Недолго думая, всё же решаюсь взять его с собой, вдруг кто-то из родственников заглянет и найдёт нож."
         
         n "Саша и Таня уже подходили ко мне, поэтому я успел взять всё, что было нужно, и вышел из дома."
-        scene dacha_outside with dissolve
+        play ambience winter_wind fadein .7 volume .34
+        play sound footsteps volume .48
+        scene winter dacha with location_change
         n "Втроем мы пошли на дачу к Диме."
         n "Всё было как обычно, ничего нового, только сегодня пришли все."
-        scene dacha_inside with dissolve
+        stop ambience fadeout .8
+        stop sound fadeout .4
+        scene interior dacha with location_change
         n "Очкастый предложил сходить до магазина, согласились пойти все, на даче остались только мы с Сашей."
         n "Сидя в тишине, я думал, стоит ли рассказывать ему про нож, который нашёл сегодня."
         
@@ -461,7 +523,8 @@ label start:
     label tell_about_knife:
 
         kolya "Короче, прикинь, после того как все разошлись, я решил сходить покурить, иду к нижней улице, проверить, может, что найду, в итоге под снегом нашёл нож."
-        scene knife_sasha with dissolve   
+        $ jar_tension(True)
+        scene knife_sasha at jar_camera with detail_cut
         n "Я достаю нож обмотанный в пакет и показываю Саше."
         kolya "На нем даже крови немного осталось."
         sasha "Ебать, ты нахуя его взял? А если найдут и на тебя подумают? Отпечатки твои там есть."
@@ -488,36 +551,47 @@ label start:
         #и всем снова нужно было расходиться по домам. На этот раз по пути 
         #мы не встретили никаких трупов. Придя домой я сразу написал Саше 
         #по поводу того, о чем мы разговаривали на даче
-        show dacha_inside with dissolve
+        $ jar_tension(False)
+        play foley wood_creak volume .18
+        scene interior dacha with location_change
         n "Дверь дачи открывается, и все заходят, рассаживаясь кто куда."
         n "Кто-то начинает заваривать доширак, кто-то уже открыл пачку чипсов."
         n "На даче снова стоит шум и разговоры не о чем."
         n "Пока все что-то делают, я сидел в телефоне, но в мыслях думал, кто мог стоять за этим преступлением."
         n "Перебирая всех знакомых и друзей Янки из деревни."
         n "Время прошло быстрее, чем я думал, и всем снова нужно было расходиться по домам."
-        show phone_bed with dissolve
+        scene phone_bed at jar_camera with time_jump
         n "В этот раз по пути мы не встретили никаких трупов. Придя домой, я сразу написал Саше по поводу того, о чём мы разговаривали на даче."
         
         # Саша – «наверное, рано подозревать Диму в том, что это мог быть он»
         # Я – «ну да, но единственный аргумент в его сторону, это только то, что это может быть его нож и то не факт»
         # Саша – «может это реально кто-то из шакалов, тот же цвях»
         # Я – «возможно»
+        $ open_chat("Саша")
         sasha "Наверное, рано подозревать Диму в том, что это мог быть он."
         kolya "Ну да, но единственный аргумент в его сторону, это только то, что это может быть его нож и то не факт."
         sasha "Может это реально кто-то из шакалов, тот же цвях."
         kolya "Возможно."
+        $ yar_chat = None
 
         n "Проговорив так пару часов, мы оба легли спать."
         #На следующий день, днем, мне написал Саша, предложил сходить до магазина вместе с ним. Я быстро собрался, не забыв взять портфель с собой, и вышел к нему. По дороге к магазину возле нас остановилась полиция. Это явно было по поводу той ситуации, окно их машины опускается и нам говорят
-        show screen notifi("На следующий день")
+        call jar_morning(_("ДЕНЬ ТРЕТИЙ")) from morning_before_store
+        scene phone_bed at jar_camera with location_change
+        $ phone_alert()
         n "На следующий день днём мне написал Саша, предложил сходить до магазина вместе с ним."
         n "Я быстро собрался, не забыв взять портфель с собой, и вышел к нему."
+        play ambience winter_wind fadein .8 volume .34
+        play sound footsteps volume .48
+        scene winter road with location_change
         n "По дороге к магазину возле нас остановилась полиция."
         n "Это явно было по поводу той ситуации, окно их машины опускается и нам говорят..."
 
         policia "Пройдите в машину, нужно с вами поговорить."
 
-        scene in_police_car with dissolve
+        stop ambience fadeout .65
+        stop sound fadeout .3
+        scene in_police_car at jar_camera with location_change
         n "Мы сели в машину."
 
         policia "Мама Яны Кургузовой сказала, что вы её знали. Можете что-то рассказать? Когда последний раз её видели?"
@@ -541,6 +615,8 @@ label start:
         #я волнуюсь ведь не знаю что будет дальше, если отберут нож, то подумают ли на меня или все же выясниться, что это дело рук Димы.
         #Офицер отдает нам телефоны и смотрит на меня.
         n "Офицер записывает всё, что мы говорили. Я думал, что на этом мы закончили и нас отпустят, но нам говорят, чтобы мы дали телефоны для проверки."
+        $ jar_tension(True)
+        play pulse heartbeat fadein 1.25 volume .28
         n "Я начинаю нервничать ещё сильнее."
         n "Мы отдаём свои телефоны, все начинают проверять, мои руки начинают потеть сильнее, сердце стучит так, будто сейчас выскочит из груди."
         n "Я волнуюсь, ведь не знаю, что будет дальше. Если отберут нож, подумают ли обо мне или всё же выяснится, что это дело рук Димы."
@@ -557,6 +633,9 @@ label start:
         n "Офицер кладёт рацию."
         policia "Ладно, свободны. Но из деревни не уезжать."
 
+        $ jar_tension(False)
+        play ambience winter_wind fadein .8 volume .34
+        scene winter road with location_change
         n "  Выйдя из машины, они уехали в глубь яра. Я выдохнул с облегчением и Саша сразу предложил мне сигарету, мы вместе закурили."
 
         kolya "Блять у меня очко поджало, пиздец, чуть не зарыдал."
@@ -576,20 +655,26 @@ label start:
                 n "Я решил оставить нож, вдруг он ещё пригодится."
 
         label continue_after_police:
-            scene dacha_inside with dissolve
-            show screen notifi("На следующее утро")
-            show danyaneutral at left_no_legs
-            show tanyaneutral at center_pos
-            show dimaneutral at right_no_legs
-            with dissolve
+            stop ambience fadeout .8
+            scene phone_bed at jar_camera with time_jump
 
             #Вечер проходит как обычно, идти гулять никто не решился, особенно когда такое происходит на улицах нашей деревни. Я сижу со своими родственниками и обсуждаю то, что произошло вчера, вдруг на телефон приходит сообщение. Это было что-то из чата РГ, открывая сообщение я вижу, что это было фото от Дани. Загрузив его меня настиг шок. На фото был Чирков Дима, лежащий в снегу с отрубленной головой. В чате снова начался хаос. Обсудив эту ситуацию мы решили встретиться у Димы на даче, утром, когда встанет солнце. Этой ночью я не смог уснуть от стресса, меня настигают страшные мысли, вдруг найдут нож и что со мной будет. На утро, я не задерживался и быстро взяв все что мне было нужно, я пошел на дачу. Все уже сидели там. Атмосфера в компании была не такой радостной как раньше. Почти никто не сидел в телефонах, все о чем-то разговаривали друг с другом.
             n "Вечер проходит как обычно, идти гулять никто не решился, особенно когда такое происходит на улицах нашей деревни."
+            $ phone_alert()
             n "Я сижу со своими родственниками и обсуждаю то, что произошло вчера, вдруг на телефон приходит сообщение."
             n "Это было что-то из чата РГ: открывая сообщение, я вижу, что это фото от Дани."
+            $ jar_tension(True)
+            camera at yar_shock
             n "Загрузив его меня настиг шок. На фото был Чирков Дима, лежащий в снегу с отрубленной головой. В чате снова начался хаос."
+            camera
             n "Обсудив эту ситуацию мы решили встретиться у Димы на даче, утром, когда встанет солнце."
             n "Этой ночью я не смог уснуть от стресса, меня настигают страшные мысли, вдруг найдут нож и что со мной будет."
+            call jar_morning(_("ДЕНЬ ЧЕТВЁРТЫЙ")) from morning_after_message
+            scene interior dacha with location_change
+            show danyaneutral sad at left_no_legs
+            show tanyaneutral scared at center_pos
+            show dimaneutral tense at right_no_legs
+            with cast_change
             n "Наутро я не задерживался и быстро, взяв всё, что мне было нужно, пошёл на дачу. Все уже сидели там. Атмосфера в компании была не такой радостной, как раньше. Почти никто не сидел в телефонах, все о чём-то разговаривали друг с другом."
 
             # Даня – «в яру творится пиздец, сейчас реально до вечера гулять нельзя, не дай бог ебнут»
@@ -601,9 +686,9 @@ label start:
             tanya "Походу, реально серийный убийца завёлся, полный пиздец, не думала, что в Яру такое может быть."
             dima "Данек, а где ты эту фотку нашел?"
             n "В это время Саша кидал косые взгляды на Диму из-за подозрений по поводу ножа."
-            hide dimaneutral with dissolve
-            show sashaneutral at right_no_legs
-            with dissolve
+            hide dimaneutral
+            show sashaneutral tense at right_no_legs
+            with cast_change
             danya "Да ты же знаешь, как в деревне всё быстро разлетается, мне бабушка показала, там уже попросил мне скинуть."
 
             # Я – «могут ли шакалы быть в этом замешаны, может чирок какой-нибудь хуйни ляпнул»
@@ -617,42 +702,53 @@ label start:
             kolya "Могут ли шакалы быть в этом замешаны, может, Чирок какой-нибудь хуйни ляпнул."
             sasha "Ага и за это ему голову оторвали, буквально епта."
             hide sashaneutral
-            show dimaneutral at right_no_legs
-            with dissolve
+            show dimaneutral tense at right_no_legs
+            with cast_change
             dima "Может ли быть то, что и Янку и Чирка один человек ебнул?"
             kolya "Всё возможно."
             hide dimaneutral
-            show kobelevneutral at right_no_legs
-            with dissolve
+            show kobelevneutral tense at right_no_legs
+            with cast_change
             kobelev "Данек, а тебе бабушка не говорила, где эта фотка была сделана?"
-            hide kobelevneutral
-            show danyaneutral at center_pos
-            with dissolve
+            hide kobelevneutral with cast_exit
             danya "Да как через парк, к станции идти, где-то там."
             kolya "Я до дома схожу, поем да приду."
 
-            scene dacha_outside with dissolve
+            play ambience winter_wind fadein .9 volume .34
+            scene winter dacha with location_change
             n "Пока ребята разговаривали о своём, обсуждали произошедшее и что стоит делать дальше."
             n "Я быстро взял портфель, надел куртку и вышел с дачи."
             n "Выйдя за ворота дачи, я первым делом проверил нож — он всё ещё лежал в портфеле."
 
-            scene forestmt with dissolve
-            show kolyaneutral at center_pos
-            with dissolve
+            $ jar_tension(True)
+            play sound footsteps volume .54
+            scene winter forest with location_change
+            show kolyaneutral angry at center_pos
+            with cast_change
             n "На улице мороз немного щиплет лицо, я иду по темному парку, фонарей там нет, свой телефон у меня садится."
             n "Идя к месту преступления, я стараюсь сильно не шуметь и оборачиваюсь по сторонам."
+            $ yar_close = True
+            show screen yar_cinema
+            camera at yar_push
+            show kolyaneutral scared with expression_change
             n "Подойдя к месту, всё было как я и ожидал, кроме одного."
             n "Тела Чирка нет, только пятна крови на белом снегу."
+            camera at yar_pull
+            $ yar_close = False
+            hide screen yar_cinema
             n "Рядом были следы ботинок, которые тянулись совсем в другую сторону, а за ними кровяной след."
             n "Это явно был не очередной человек с деревни, который решил просто прийти и поглазеть на произошедшее."
             n "Это не давало мне много улик, но уже было ясно, что скорее всего, это либо был второй пострадавший человек от руки убийцы, который смог выжить, либо сам убийца."
             n "Я не решился идти дальше один, поэтому пошёл обратно к остальным."
 
-            scene dacha_inside with dissolve
+            camera
+            stop ambience fadeout .8
+            $ jar_tension(False)
+            scene interior dacha with location_change
             show sashaneutral at left_no_legs
             show danyaneutral at center_pos
             show dimaneutral at right_no_legs
-            with dissolve
+            with cast_change
             n "Придя обратно на дачу, все продолжали что-то обсуждать, но уже не так активно."
 
             sasha "Ну что, ты поел?"
@@ -660,19 +756,20 @@ label start:
             danya "Чего по пути маньяк яйца не отрезал?"
             kolya "Отрезал, мне же и скормил."
             dima "Ребят, это всё круто, но по деревне слух пошёл, что с Чирком был ещё кто-то."
+            show danyaneutral surprise with expression_change
             danya "Нихуя себе, а он живой вообще?"
             dima "Ну говорят да."
             hide danyaneutral
-            show tanyaneutral at center_pos
-            with dissolve
+            show tanyaneutral sad at center_pos
+            with cast_change
             tanya "Уже не смешно становится, сначала Янка, теперь Чирок, сейчас ещё кто-то."
             hide dimaneutral
-            show kobelevneutral at right_no_legs
-            with dissolve
+            show kobelevneutral tense at right_no_legs
+            with cast_change
             kobelev "А если маньяк — кто-то из шакалов или кто-то из своих?"
             hide kobelevneutral
-            show ilyaneutral at right_no_legs
-            with dissolve
+            show ilyaneutral tense at right_no_legs
+            with cast_change
             ilya "Да тут хуй разберешься кто есть кто."
 
             n "У меня уже есть улика - кровяной след, ведущий от места преступления."
@@ -702,10 +799,18 @@ label start:
             kolya "И следы ботинок, которые уходят в сторону нижней улицы. За ними - кровяной след."
             kolya "Кто-то его утащил. Или он сам ушёл."
 
+            show sashaneutral angry
+            show tanyaneutral scared
+            show ilyaneutral surprise
+            with expression_change
+            $ jar_tension(True)
             n "Повисла тишина. Даже доширак перестали жевать."
             sasha "Ты ебанутый, Коля? Ты туда один попёрся? А если бы там убийца стоял?"
             kolya "Поэтому я и не пошёл дальше. Вернулся."
 
+            hide ilyaneutral
+            show dimaneutral tense at right_no_legs
+            with cast_change
             dima "Кровяной след... Значит, Чирка не просто убили. Его куда-то тащили."
             tanya "Может, это был не убийца, а кто-то, кто нашёл тело и запаниковал?"
             sasha "И потащил труп через парк? Нет. Тут что-то другое."
@@ -730,6 +835,7 @@ label start:
             sasha "Поэтому нож надо было выкинуть, Коля."
             kolya "Я знаю."
 
+            show dimaneutral angry with expression_change
             dima "Слушайте. А вы уверены, что это не я?"
             dima "Саша весь вечер на меня косо смотрел. Думаешь, я Чирка ебнул?"
             sasha "Я не говорил, что это ты."
@@ -738,14 +844,21 @@ label start:
             dima "Я ушёл, потому что мне мать звонила. Хочешь — у неё спроси."
             dima "И нож мой дома лежит. Могу принести."
             sasha "Принеси."
+            show tanyaneutral angry
+            show dimaneutral sad
+            with expression_change
             tanya "Хватит. Если мы начнём друг друга подозревать, ни до чего не дойдём."
+            $ jar_tension(False)
 
             danya "Предлагаю так. Сейчас расходимся, но не по домам, а по двое."
             danya "К вечеру встречаемся здесь. Я узнаю у бабушки ещё что-нибудь."
             danya "Дима принесёт нож. Коля, ты больше никуда один не ходи."
             kolya "Хорошо."
 
+            play ambience winter_wind fadein .9 volume .34
+            scene winter dacha with location_change
             n "Мы вышли с дачи. На улице уже темнело."
+            play sound footsteps volume .54
             n "Фонари гудели, снег скрипел под ногами. Я шёл с Сашей."
 
             sasha "Ты правда думаешь, что это Дима?"
@@ -761,14 +874,17 @@ label start:
             n "Я чувствовал, как нож в портфеле оттягивает плечо."
             n "И думал: а что, если я уже слишком поздно начал бояться?"
 
-            scene phone_bed with dissolve
-            show screen notifi("Следующее утро")
+            call jar_morning(_("ДЕНЬ ПЯТЫЙ")) from morning_after_walk
+            scene phone_bed at jar_camera with location_change
             n "Утром мне пришло сообщение от Димы."
+            $ open_chat("Дима")
             dima "Я принёс нож, но не тот, который мы обсуждали."
             dima "Мой нож лежал дома, целый и чистый. Но рядом с ним была записка."
             n "На записке была одна строчка, написанная от руки."
+            $ jar_tension(True)
             n "«Следующий — ты.»"
             dima "Придите все на дачу. На этот раз без шуток."
+            $ yar_chat = None
 
             menu:
                 "Пойти на дачу сразу":
@@ -777,27 +893,33 @@ label start:
 
                 "Сначала проверить место с человеком в капюшоне":
                     n "Я решил сначала проверить место, где видели человека в капюшоне."
-                    scene forestmt with dissolve
+                    play ambience winter_wind fadein .8 volume .34
+                    play sound footsteps volume .48
+                    scene winter forest with location_change
                     n "Я осмотрел снег и тропу, но новых следов не осталось."
                     n "Проверить было больше нечего, поэтому я пошёл на дачу."
                     jump fifth_choice_dacha
 
                 "Позвонить Саше и пойти к Диме вместе":
                     n "Я набрал Сашу."
+                    show screen phone_call
                     kolya "Ты видел сообщение от Димы?"
                     sasha "Видел. И знаешь что? Я ему не верю."
                     sasha "Слишком вовремя он эту записку нашёл."
                     kolya "Или кто-то подставил его."
                     sasha "Возможно. Но пока это выглядит так, будто он сам себя топит."
                     sasha "Пойдём вместе. Если он начнёт юлить - сразу поймём."
+                    hide screen phone_call
                     jump fifth_choice_dacha
 
             label fifth_choice_dacha:
-                scene dacha_outside with dissolve
+                $ jar_tension(False)
+                play ambience winter_wind fadein .8 volume .34 if_changed
+                scene winter dacha with location_change
                 n "Через некоторое время я пришёл на дачу."
-                show dimaneutral at left_no_legs
-                show sashaneutral at right_no_legs
-                with dissolve
+                show dimaneutral tense at left_no_legs
+                show sashaneutral tense at right_no_legs
+                with cast_change
 
                 dima "Вот. Я открыл ящик, а там это."
                 n "Дима протянул мне мятую записку."
@@ -805,45 +927,62 @@ label start:
                 dima "Дома. Целый. Могу показать."
 
                 n "Мы прошли в дом."
-                scene dacha_inside with dissolve
+                stop ambience fadeout .8
+                scene interior dacha with location_change
                 show dimaneutral at left_no_legs
                 show sashaneutral at right_no_legs
-                with dissolve
+                with cast_change
 
                 dima "Вот нож. Без крови."
-                scene knife_sasha with dissolve
+                $ jar_tension(True)
+                scene knife_sasha at jar_camera with detail_cut
                 n "Нож действительно лежал в ящике. Обычный, без крови."
                 sasha "Допустим, нож не твой. Но записка..."
                 sasha "Кто ещё знает, где ты хранишь нож?"
                 dima "Все, кто бывал у меня на даче."
 
                 n "Мы вышли на улицу."
-                scene dacha_outside with dissolve
+                play ambience winter_wind fadein .8 volume .34
+                scene winter dacha with location_change
                 n "Между нами троими натянулась струна."
                 n "Саша склонялся к тому, что Дима что-то скрывает."
                 n "Дима злился и боялся."
                 n "А я думал: настоящий убийца может спокойно наблюдать за нами."
 
-                scene dacha_inside with dissolve
-                show danyaneutral at left_no_legs
-                show dimaneutral at center_pos
-                show sashaneutral at right_no_legs
-                with dissolve
+                stop ambience fadeout .8
+                $ jar_tension(False)
+                scene interior dacha with location_change
+                show danyaneutral tense at left_no_legs
+                show dimaneutral sad at center_pos
+                show sashaneutral tense at right_no_legs
+                with cast_change
 
                 n "Вечером мы снова собрались на даче."
                 danya "Бабушка сказала, что ночью со стороны парка шёл человек в капюшоне."
                 danya "Он нёс что-то тяжёлое. Но бабушка не смогла разглядеть лицо."
                 sasha "Тогда это мог быть кто угодно."
 
+                $ yar_close = True
+                show screen yar_cinema
+                camera at yar_push
+                $ jar_tension(True)
                 dima "Знаете что? Я устал."
+                show dimaneutral angry with expression_change
                 dima "Если вы хотите думать, что это я - думайте."
+                show dimaneutral sad with expression_change
                 dima "Но я никого не убивал."
 
-                hide dimaneutral with dissolve
+                $ yar_close = False
+                camera at yar_pull
+                hide screen yar_cinema
+                play foley wood_creak volume .23
+                hide dimaneutral with cast_exit
                 n "Дима вышел."
                 n "Мы сидели в тишине."
 
-                scene my_house with dissolve
+                camera
+                call jar_morning(_("ДЕНЬ ШЕСТОЙ")) from morning_before_finale
+                scene winter home with location_change
                 n "На следующий день всё решилось само собой."
                 n "Полиция пришла к Диме утром."
 
@@ -856,10 +995,11 @@ label start:
                 policia "У нас слишком много улик."
                 n "Дима пытался объяснить, но его никто не слушал."
 
-                scene black with dissolve
+                $ jar_tension(True)
+                scene black with location_change
                 n "Через неделю Диму арестовали."
                 n "Его обвинили в убийстве Яны и Чирка."
-                scene dima_in_jail with dissolve
+                scene dima_in_jail at jar_camera with location_change
                 n "Мы ходили на суд."
                 n "Дима смотрел на нас из клетки и молчал."
                 sasha "Я не могу."
@@ -873,4 +1013,5 @@ label start:
                 n "Концовка: «Тень на тропе»"
                 n "Дима осуждён. Настоящий убийца остаётся неизвестным."
                 
+    stop music fadeout 1.0
     return

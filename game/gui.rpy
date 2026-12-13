@@ -26,7 +26,12 @@ define config.check_conflicting_properties = True
 ## Цвета текста в интерфейсе.
 
 ## Акцентный цвет используется в заголовках и для выделения текста.
-define gui.accent_color = '#cc0000'
+define gui.accent_color = '#ff5260'
+define gui.ink = "#0d121bf5"
+define gui.paper = "#f5f3ee"
+define gui.slate = "#aab6c7"
+define gui.panel = "#c8dbff11"
+define gui.crimson = "#ca1e32"
 
 ## Цвет, используемый в текстовой кнопке, когда она не выбрана и не наведена.
 define gui.idle_color = '#ffffff'
@@ -36,7 +41,7 @@ define gui.idle_color = '#ffffff'
 define gui.idle_small_color = '#aaaaaa'
 
 ## Цвет, используемый в кнопках и панелях, когда они наведены.
-define gui.hover_color = '#d4d4d4'
+define gui.hover_color = gui.accent_color
 
 ## Цвет, используемый в текстовой кнопке, когда она выбрана, но не наведена.
 ## Кнопка может быть выбрана, если таково значение в текущем экране или в
@@ -59,22 +64,22 @@ define gui.interface_text_color = '#ffffff'
 ## Шрифты и их размеры #########################################################
 
 ## Шрифт для внутриигрового текста.
-define gui.text_font = "ttf/bang_whack_pow.ttf"
+define gui.text_font = "DejaVuSans.ttf"
 
 ## Шрифт для имён персонажей.
-define gui.name_text_font = "ttf/DEAD_SECRETARY_Cyr.ttf"
+define gui.name_text_font = gui.text_font
 
 ## Шрифт для текста вне игры.
-define gui.interface_text_font = "ttf/a_AvanteNrMedium.ttf"
+define gui.interface_text_font = gui.text_font
 
 ## Размер нормального текста диалога.
-define gui.text_size = 40
+define gui.text_size = 34
 
 ## Размер текста для имён персонажей.
-define gui.name_text_size = 50
+define gui.name_text_size = 32
 
 ## Размер текста в пользовательском интерфейсе.
-define gui.interface_text_size = 33
+define gui.interface_text_size = 29
 
 ## Размер заголовков в пользовательском интерфейсе.
 define gui.label_text_size = 36
@@ -98,7 +103,7 @@ define gui.game_menu_background = "gui/game_menu.png"
 ## Эти переменные контролируют отображение реплик диалога на экране.
 
 ## Высота текстового окна, содержащего диалог.
-define gui.textbox_height = 278
+define gui.textbox_height = 320
 
 ## Положение текстового окна по вертикали экрана. 0.0 — верх, 0.5 — центр и 1.0
 ## — низ.
@@ -108,7 +113,7 @@ define gui.textbox_yalign = 1.0
 ## Положение имени говорящего персонажа по отношению к текстовому окну. Это
 ## могут быть целые числа в пикселях слева и сверху, или дробные, например, 0.5
 ## для центрирования.
-define gui.name_xpos = 360
+define gui.name_xpos = 240
 define gui.name_ypos = 0
 
 ## Горизонтальное выравнивание имени персонажа. Это может быть 0.0 для
@@ -132,11 +137,11 @@ define gui.namebox_tile = False
 ## Положение диалога по отношению к текстовому окну. Это могут быть целые числа
 ## в пикселях от левой и верхней стороны текстового окна, или дробные, например,
 ## 0.5 для центрирования.
-define gui.dialogue_xpos = 402
+define gui.dialogue_xpos = 240
 define gui.dialogue_ypos = 75
 
 ## Максимальная ширина текста диалога в пикселях.
-define gui.dialogue_width = 1116
+define gui.dialogue_width = 1440
 
 ## Горизонтальное выравнивание текста диалога. Это может быть 0.0 для
 ## выравнивания по левому краю, 0.5 — по центру и 1.0 — по правому краю.
@@ -192,7 +197,7 @@ define gui.confirm_button_text_xalign = 0.5
 define gui.page_button_borders = Borders(15, 6, 15, 6)
 
 define gui.quick_button_borders = Borders(15, 6, 15, 0)
-define gui.quick_button_text_size = 21
+define gui.quick_button_text_size = 24
 define gui.quick_button_text_idle_color = gui.idle_small_color
 define gui.quick_button_text_selected_color = gui.accent_color
 
@@ -207,14 +212,14 @@ define gui.quick_button_text_selected_color = gui.accent_color
 ##
 ## Кнопки выбора используются во внутриигровых меню.
 
-define gui.choice_button_width = 1185
+define gui.choice_button_width = 1210
 define gui.choice_button_height = None
 define gui.choice_button_tile = False
-define gui.choice_button_borders = Borders(150, 8, 150, 8)
+define gui.choice_button_borders = Borders(56, 24, 56, 24)
 define gui.choice_button_text_font = gui.text_font
 define gui.choice_button_text_size = gui.text_size
 define gui.choice_button_text_xalign = 0.5
-define gui.choice_button_text_idle_color = '#888888'
+define gui.choice_button_text_idle_color = gui.paper
 define gui.choice_button_text_hover_color = "#ffffff"
 define gui.choice_button_text_insensitive_color = '#8888887f'
 
@@ -250,7 +255,7 @@ define gui.file_slot_rows = 2
 ## пользовательского интерфейса.
 
 ## Положение левого края кнопок навигации относительно левого края экрана.
-define gui.navigation_xpos = 60
+define gui.navigation_xpos = 62
 
 ## Вертикальная позиция индикатора пропуска.
 define gui.skip_ypos = 15
@@ -259,7 +264,7 @@ define gui.skip_ypos = 15
 define gui.notify_ypos = 68
 
 ## Интервал между выборами в меню.
-define gui.choice_spacing = 33
+define gui.choice_spacing = 18
 
 ## Кнопки в секции навигации главного и игрового меню.
 define gui.navigation_spacing = 6
@@ -345,10 +350,10 @@ define config.history_length = 250
 
 ## Высота сообщений на экране истории. None, чтобы ценой производительности
 ## высота просчитывалась автоматически.
-define gui.history_height = 210
+define gui.history_height = None
 
 ## Дополнительное пространство между сообщениями на экране истории.
-define gui.history_spacing = 0
+define gui.history_spacing = 12
 
 ## Положение, ширина и выравнивание заголовка с именем говорящего персонажа.
 define gui.history_name_xpos = 233
@@ -359,7 +364,7 @@ define gui.history_name_xalign = 1.0
 ## Положение, ширина и выравнивание текста диалога.
 define gui.history_text_xpos = 255
 define gui.history_text_ypos = 3
-define gui.history_text_width = 1110
+define gui.history_text_width = 1000
 define gui.history_text_xalign = 0.0
 
 
@@ -426,7 +431,7 @@ init python:
     @gui.variant
     def touch():
 
-        gui.quick_button_borders = Borders(60, 21, 60, 0)
+        gui.quick_button_borders = Borders(36, 18, 36, 18)
 
     ## Изменяет размеры и интервалы различных элементов интерфейса, чтобы они
     ## были лучше видны на телефонах.
@@ -434,16 +439,16 @@ init python:
     def small():
 
         ## Размеры шрифтов.
-        gui.text_size = 45
-        gui.name_text_size = 54
+        gui.text_size = 40
+        gui.name_text_size = 36
         gui.notify_text_size = 38
-        gui.interface_text_size = 45
+        gui.interface_text_size = 36
         gui.button_text_size = 45
         gui.label_text_size = 51
 
         ## Регулирует положение текстового окна.
-        gui.textbox_height = 360
-        gui.name_xpos = 120
+        gui.textbox_height = 400
+        gui.name_xpos = 135
         gui.dialogue_xpos = 135
         gui.dialogue_width = 1650
 
@@ -451,15 +456,15 @@ init python:
         gui.slider_size = 54
 
         gui.choice_button_width = 1860
-        gui.choice_button_text_size = 45
+        gui.choice_button_text_size = 40
 
-        gui.navigation_spacing = 30
+        gui.navigation_spacing = 18
         gui.pref_button_spacing = 15
 
-        gui.history_height = 285
-        gui.history_text_width = 1035
+        gui.history_height = None
+        gui.history_text_width = 980
 
-        gui.quick_button_text_size = 30
+        gui.quick_button_text_size = 36
 
         ## Таблица слотов сохранений.
         gui.file_slot_cols = 2
